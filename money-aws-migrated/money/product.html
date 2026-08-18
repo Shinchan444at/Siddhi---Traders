@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | Siddhi Traders</title>
+    <meta name="description" content="View product details, pricing and availability at Siddhi Traders, Gorakhpur.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <!-- Custom Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- ==================== TOP CONTACT BAR ==================== -->
+    <div class="top-contact-bar bg-dark text-light py-2" id="top-contact-bar">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <ul class="list-inline mb-0 top-contact-list">
+                        <li class="list-inline-item me-4">
+                            <a href="tel:+919919215455" class="text-light text-decoration-none" aria-label="Call Siddhi Traders">
+                                <i class="bi bi-telephone-fill me-1" aria-hidden="true"></i>+91 9919215455
+                            </a>
+                        </li>
+                        <li class="list-inline-item me-4">
+                            <a href="mailto:suryanshg2680@gmail.com" class="text-light text-decoration-none" aria-label="Email Siddhi Traders">
+                                <i class="bi bi-envelope-fill me-1" aria-hidden="true"></i>suryanshg2680@gmail.com
+                            </a>
+                        </li>
+                        <li class="list-inline-item">
+                            <span aria-label="Business hours">
+                                <i class="bi bi-clock-fill me-1" aria-hidden="true"></i>9:00 AM - 8:00 PM (Open Every Day)
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-4 text-md-end d-none d-md-block">
+                    <ul class="list-inline mb-0 top-social-list">
+                        <li class="list-inline-item">
+                            <a href="#" class="text-light" aria-label="Visit our Facebook page"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="#" class="text-light" aria-label="Visit our Instagram page"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="#" class="text-light" aria-label="Chat with us on WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top main-navbar" id="main-navbar" aria-label="Main navigation">
+            <div class="container">
+                <a class="navbar-brand logo-brand" href="index.html" aria-label="Siddhi Traders Home">
+                    <img src="images/logo.png" alt="Siddhi Traders Logo" class="logo-img" height="50">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbarContent" aria-controls="mainNavbarContent" aria-expanded="false" aria-label="Toggle navigation menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavbarContent">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0 main-nav-list">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="products.html">Products</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html#product-categories">Categories</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html#why-choose-us">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html#contact">Contact</a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav nav-icons-list align-items-center">
+                        <li class="nav-item">
+                            <a class="nav-link search-icon-link" href="#" aria-label="Open search">
+                                <i class="bi bi-search" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link cart-icon-link position-relative" href="cart.html" aria-label="View shopping cart">
+                                <i class="bi bi-cart3" aria-hidden="true"></i>
+                                <span class="badge rounded-pill bg-danger cart-count" aria-label="0 items in cart">0</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content">
+
+        <!-- ==================== LOADING / NOT FOUND STATES ==================== -->
+        <div id="product-detail-loading" class="container py-5 text-center">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading product...</span>
+            </div>
+        </div>
+
+        <div id="product-not-found" class="container py-5 text-center d-none">
+            <i class="bi bi-exclamation-circle display-4 text-muted d-block mb-3" aria-hidden="true"></i>
+            <h1 class="h4">Product not found</h1>
+            <p class="text-muted">The product you're looking for doesn't exist or may have been removed.</p>
+            <a href="products.html" class="btn btn-primary">Browse All Products</a>
+        </div>
+
+        <!-- ==================== PRODUCT DETAIL ==================== -->
+        <div id="product-detail">
+
+            <section class="py-4 bg-light border-bottom" aria-label="Breadcrumb">
+                <div class="container">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0">
+                            <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Home</a></li>
+                            <li class="breadcrumb-item"><a href="products.html" class="text-decoration-none">Products</a></li>
+                            <li class="breadcrumb-item"><a href="#" id="pd-breadcrumb-category" class="text-decoration-none">Category</a></li>
+                            <li class="breadcrumb-item active" aria-current="page" id="pd-breadcrumb-name">Product</li>
+                        </ol>
+                    </nav>
+                </div>
+            </section>
+
+            <section class="product-detail-section py-5" aria-label="Product details">
+                <div class="container">
+                    <div class="row g-5">
+
+                        <!-- Product image -->
+                        <div class="col-lg-6">
+                            <div class="product-detail-image-wrapper bg-light rounded-3 p-4 text-center">
+                                <img id="pd-image" src="" alt="" class="img-fluid rounded-3" style="max-height:460px;">
+                            </div>
+                        </div>
+
+                        <!-- Product info -->
+                        <div class="col-lg-6">
+                            <p class="product-brand text-muted mb-1" id="pd-brand"></p>
+                            <h1 class="h3 mb-2" id="pd-name"></h1>
+
+                            <div class="product-rating mb-3" id="pd-rating-wrapper">
+                                <span id="pd-rating-stars"></span>
+                                <span class="rating-value ms-1" id="pd-rating-value"></span>
+                            </div>
+
+                            <div class="d-flex align-items-baseline gap-2 mb-2">
+                                <span class="product-price fw-bold fs-3" id="pd-price"></span>
+                                <span class="product-price-old d-none" id="pd-old-price"></span>
+                            </div>
+
+                            <p class="fw-semibold mb-4" id="pd-stock-status"></p>
+
+                            <p class="text-muted" id="pd-description"></p>
+
+                            <hr class="my-4">
+
+                            <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+                                <label for="pd-quantity-input" class="fw-semibold mb-0">Quantity</label>
+                                <div class="d-flex align-items-center gap-2">
+                                    <button type="button" class="btn btn-outline-secondary" id="pd-quantity-decrease" aria-label="Decrease quantity">−</button>
+                                    <input type="number" id="pd-quantity-input" class="form-control text-center" style="width:4.5rem" value="1" min="1" aria-label="Quantity">
+                                    <button type="button" class="btn btn-outline-secondary" id="pd-quantity-increase" aria-label="Increase quantity">+</button>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn btn-primary btn-lg add-to-cart-btn" id="pd-add-to-cart-btn">
+                                <i class="bi bi-cart-plus me-2" aria-hidden="true"></i>Add to Cart
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== RELATED PRODUCTS ==================== -->
+            <section class="related-products-section py-5 bg-light" id="pd-related-section" aria-label="Related products">
+                <div class="container">
+                    <h2 class="section-title h4 mb-4">You May Also Like</h2>
+                    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 product-grid" id="pd-related-products">
+                        <!-- Related product cards injected by product-detail.js -->
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="site-footer bg-dark text-light pt-5 pb-3" id="site-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6 footer-about-col">
+                    <h3 class="footer-heading h5">About Siddhi Traders</h3>
+                    <p class="footer-about-text">
+                        Siddhi Traders, owned by Chandrashekhar Gupta, is a trusted paint and hardware store
+                        in Gorakhpur offering genuine products, expert advice, and reliable home delivery
+                        for all your painting and construction needs.
+                    </p>
+                    <ul class="list-inline footer-social-list">
+                        <li class="list-inline-item">
+                            <a href="#" class="text-light" aria-label="Visit our Facebook page"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="#" class="text-light" aria-label="Visit our Instagram page"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="#" class="text-light" aria-label="Chat with us on WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6 footer-links-col">
+                    <h3 class="footer-heading h5">Quick Links</h3>
+                    <ul class="list-unstyled footer-links-list">
+                        <li><a href="index.html" class="text-light text-decoration-none">Home</a></li>
+                        <li><a href="products.html" class="text-light text-decoration-none">Products</a></li>
+                        <li><a href="index.html#product-categories" class="text-light text-decoration-none">Categories</a></li>
+                        <li><a href="index.html#why-choose-us" class="text-light text-decoration-none">About</a></li>
+                        <li><a href="index.html#contact" class="text-light text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6 footer-categories-col">
+                    <h3 class="footer-heading h5">Categories</h3>
+                    <ul class="list-unstyled footer-categories-list">
+                        <li><a href="products.html?category=Interior%20Paint" class="text-light text-decoration-none">Interior Paint</a></li>
+                        <li><a href="products.html?category=Exterior%20Paint" class="text-light text-decoration-none">Exterior Paint</a></li>
+                        <li><a href="products.html?category=Primer" class="text-light text-decoration-none">Primer &amp; Putty</a></li>
+                        <li><a href="products.html?category=Waterproofing" class="text-light text-decoration-none">Waterproofing</a></li>
+                        <li><a href="products.html?category=Hardware" class="text-light text-decoration-none">Hardware</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6 footer-contact-col">
+                    <h3 class="footer-heading h5">Contact Details</h3>
+                    <ul class="list-unstyled footer-contact-list">
+                        <li class="mb-2">
+                            <i class="bi bi-geo-alt-fill me-2" aria-hidden="true"></i>
+                            Shivaji Nagar, Bagha Baba Road, Rustampur, Gorakhpur, Uttar Pradesh 273016
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-telephone-fill me-2" aria-hidden="true"></i>
+                            <a href="tel:+919919215455" class="text-light text-decoration-none">+91 9919215455</a>
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-envelope-fill me-2" aria-hidden="true"></i>
+                            <a href="mailto:suryanshg2680@gmail.com" class="text-light text-decoration-none">suryanshg2680@gmail.com</a>
+                        </li>
+                        <li>
+                            <i class="bi bi-clock-fill me-2" aria-hidden="true"></i>
+                            9:00 AM – 8:00 PM, Open Every Day
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="footer-divider mt-4">
+
+            <div class="row">
+                <div class="col-12 text-center footer-copyright-col">
+                    <p class="footer-copyright mb-0">&copy; 2026 Siddhi Traders. All Rights Reserved. | Owned by Chandrashekhar Gupta</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom Scripts -->
+    <script src="js/app.js"></script>
+    <script type="module" src="js/search.js"></script>
+    <script type="module" src="js/cart.js"></script>
+    <script type="module" src="js/product-detail.js"></script>
+    <script type="module" src="js/settings-sync.js"></script>
+</body>
+</html>

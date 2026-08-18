@@ -1,0 +1,218 @@
+/* ==========================================================================
+   SIDDHI TRADERS — space-theme.css
+   Additive visual layer: a dark cosmic page background with a canvas star
+   field (star count grows as the user scrolls, via space-bg.js) and
+   drifting CSS-animated planets, plus brighter/more vivid color tokens.
+
+   Loaded AFTER style.css / navbar.css / footer.css / animations.css /
+   responsive.css, so it only needs to override CSS custom properties and
+   add new rules — no existing selectors are rewritten, and no existing
+   CSS file needed to change. #star-canvas and .planet elements are
+   injected into the page by js/space-bg.js; this file only styles them.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. BRIGHTER / MORE VIVID COLOR TOKENS
+   These override the same custom properties style.css defines, so every
+   existing rule that already uses var(--color-primary) etc. picks up the
+   new, more vivid values automatically — no other file needs to change.
+   ========================================================================== */
+:root {
+  --color-primary: #1e295c;
+  --color-primary-dark: #1746c9;
+  --color-primary-light: #6b9bff;
+  --color-accent: #FF7A1A;
+  --color-accent-dark: #d95e00;
+  --color-accent-light: #ffab5c;
+
+  /* Cosmic palette (new) */
+  --space-navy-deep: #060819;
+  --space-navy-mid: #227a90;
+  --space-purple: #1b1145;
+  --space-nebula-pink: #ff2ea6;
+  --space-nebula-cyan: #22e5ff;
+  --space-nebula-violet: #7c3aed;
+  --space-star-color: #ffffff;
+}
+
+/* ==========================================================================
+   2. COSMIC PAGE BACKGROUND
+   ========================================================================== */
+html {
+  background-color: var(--space-navy-deep);
+}
+
+body {
+  position: relative;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 0%, rgba(124, 58, 237, 0.35), transparent 60%),
+    radial-gradient(ellipse 70% 45% at 85% 15%, rgba(34, 229, 255, 0.18), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(255, 46, 166, 0.12), transparent 60%),
+    linear-gradient(180deg, var(--space-navy-deep) 0%, var(--space-navy-mid) 45%, var(--space-purple) 100%);
+  background-attachment: fixed, fixed, fixed, fixed;
+  overflow-x: hidden;
+}
+
+/* Star field + planets sit behind ALL page content, fixed to the viewport. */
+#star-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  display: block;
+}
+
+.planet {
+  position: fixed;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+  top: var(--planet-top, 12%);
+  left: 0;
+  width: var(--planet-size, 60px);
+  height: var(--planet-size, 60px);
+  animation: planet-drift var(--planet-duration, 45s) linear infinite;
+  animation-delay: var(--planet-delay, 0s);
+}
+
+.planet--mars {
+  background: radial-gradient(circle at 35% 30%, #ff9a6a, #c1440e 70%);
+  box-shadow: 0 0 30px 4px rgba(255, 100, 50, 0.45);
+}
+
+.planet--neptune {
+  background: radial-gradient(circle at 35% 30%, #7fd8ff, #1a4fbf 70%);
+  box-shadow: 0 0 34px 6px rgba(64, 140, 255, 0.45);
+}
+
+.planet--jupiter {
+  background: radial-gradient(circle at 35% 30%, #ffe3b0, #b5732e 65%, #8a4b1c 100%);
+  box-shadow: 0 0 38px 6px rgba(255, 180, 100, 0.4);
+}
+
+.planet--saturn {
+  background: radial-gradient(circle at 35% 30%, #ffe9c2, #c9973f 70%);
+  box-shadow: 0 0 32px 5px rgba(255, 210, 130, 0.4);
+}
+
+/* Saturn's ring, drawn with a pseudo-element ellipse */
+.planet--saturn::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 175%;
+  height: 40%;
+  border: 3px solid rgba(255, 226, 170, 0.75);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-18deg);
+}
+
+.planet--pink-dwarf {
+  background: radial-gradient(circle at 35% 30%, #ffb3e6, #c8189e 70%);
+  box-shadow: 0 0 28px 5px rgba(255, 60, 190, 0.45);
+}
+
+@keyframes planet-drift {
+  from { transform: translateX(-20vw) translateY(0); }
+  to   { transform: translateX(120vw) translateY(var(--planet-drift-y, 30px)); }
+}
+
+/* ==========================================================================
+   3. HERO SECTION — let the cosmic background show through
+   ========================================================================== */
+.hero-section {
+  background-color: transparent;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-heading {
+  color: #ffffff;
+  text-shadow: 0 0 24px rgba(124, 58, 237, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.hero-heading::after {
+  background: linear-gradient(90deg, var(--space-nebula-cyan), var(--color-accent));
+  box-shadow: 0 0 14px rgba(34, 229, 255, 0.6);
+}
+
+.hero-description {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ==========================================================================
+   4. BRIGHTER, GLOWING BUTTONS (site-wide, via existing .btn-primary /
+   .btn-outline-dark classes — no markup changes required anywhere)
+   ========================================================================== */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary), var(--space-nebula-violet));
+  border: none;
+  box-shadow: 0 6px 20px rgba(47, 111, 255, 0.35);
+  transition: transform var(--transition-fast, 150ms ease), box-shadow var(--transition-base, 250ms ease);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 28px rgba(124, 58, 237, 0.5);
+  background: linear-gradient(135deg, var(--color-primary-light), var(--space-nebula-violet));
+}
+
+.hero-section .btn-outline-dark {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.hero-section .btn-outline-dark:hover,
+.hero-section .btn-outline-dark:focus-visible {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: #ffffff;
+  color: #ffffff;
+  transform: translateY(-3px);
+}
+
+.btn-accent,
+.navbar-shop-now-btn {
+  background: linear-gradient(135deg, var(--color-accent), var(--space-nebula-pink));
+  box-shadow: 0 6px 18px rgba(255, 122, 26, 0.35);
+}
+
+/* ==========================================================================
+   5. FLOATING / GLOWING CARDS ON SCROLL (subtle motion, respects existing
+   .reveal classes already wired up by app.js)
+   ========================================================================== */
+.reveal,
+.reveal-left,
+.reveal-right,
+.reveal-scale {
+  transition: transform 600ms ease, opacity 600ms ease, box-shadow 400ms ease;
+}
+
+.card:hover,
+.product-card:hover,
+.category-card:hover {
+  box-shadow: 0 14px 34px rgba(124, 58, 237, 0.22);
+}
+
+/* ==========================================================================
+   6. ACCESSIBILITY — reduce motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .planet {
+    animation: none;
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   7. SMALL SCREENS — trim planet size/glow so they don't overwhelm content
+   ========================================================================== */
+@media (max-width: 767.98px) {
+  .planet {
+    width: calc(var(--planet-size, 60px) * 0.6);
+    height: calc(var(--planet-size, 60px) * 0.6);
+    filter: blur(0.3px);
+  }
+}

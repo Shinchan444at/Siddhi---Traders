@@ -1,0 +1,320 @@
+/* ==========================================================================
+   SIDDHI TRADERS — responsive.css
+   Responsive-only overrides. Base component styles live in style.css /
+   navbar.css / footer.css — this file adjusts sizing, spacing, and layout
+   per breakpoint only. No new components are introduced here.
+
+   Breakpoints:
+   XS   -> max-width: 575.98px   (mobile, default/base — light touch-ups only)
+   SM   -> 576px  – 767.98px
+   MD   -> 768px  – 991.98px     (tablet)
+   LG   -> 992px  – 1199.98px
+   XL   -> 1200px – 1399.98px
+   XXL  -> 1400px and above
+   ========================================================================== */
+
+/* ==========================================================================
+   1. EXTRA SMALL (MOBILE) — max-width: 575.98px
+   ========================================================================== */
+@media (max-width: 575.98px) {
+  /* -- Header -- */
+  .top-contact-bar .top-contact-list li:nth-child(3) {
+    display: none; /* hide business hours on very small screens, phone/email stay */
+  }
+
+  .top-contact-bar {
+    font-size: 0.72rem;
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+  }
+
+  .logo-img {
+    height: 38px;
+  }
+
+  .nav-icons-list .nav-link {
+    width: 38px;
+    height: 38px;
+    font-size: 0.95rem;
+  }
+
+  /* -- Hero -- */
+  .hero-section {
+    padding: var(--space-2xl, 3rem) 0;
+    text-align: center;
+  }
+
+  .hero-content-col {
+    padding-top: var(--space-md, 1rem);
+    padding-bottom: 0;
+  }
+
+  .hero-heading::after {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-buttons .btn {
+    flex: 1 1 auto;
+    min-width: 140px;
+  }
+
+  .hero-image-col {
+    margin-top: var(--space-xl, 2rem);
+  }
+
+  /* -- Categories / product cards: tighter padding for two-per-row grid -- */
+  .category-card .card-body,
+  .product-card .card-body {
+    padding: var(--space-md, 1rem);
+  }
+
+  .category-icon {
+    width: 52px;
+    height: 52px;
+    font-size: 1.3rem;
+  }
+
+  .product-name {
+    min-height: 0;
+    font-size: 0.9rem;
+  }
+
+  .product-price {
+    font-size: 1rem;
+  }
+
+  .add-to-cart-btn {
+    font-size: 0.82rem;
+    padding: 0.55rem 0.75rem;
+  }
+
+  /* -- Contact / map -- */
+  .map-embed-wrapper {
+    aspect-ratio: 4 / 3 !important;
+  }
+
+  /* -- Footer -- */
+  .footer-social-list {
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   2. SMALL DEVICES — 576px to 767.98px
+   ========================================================================== */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .top-contact-bar .top-contact-list li:nth-child(3) {
+    display: none; /* still tight on width; hours shown from MD up */
+  }
+
+  .hero-section {
+    text-align: center;
+  }
+
+  .hero-content-col {
+    padding-bottom: 0;
+  }
+
+  .hero-heading::after {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-image-col {
+    margin-top: var(--space-xl, 2rem);
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .category-icon {
+    width: 58px;
+    height: 58px;
+  }
+
+  .footer-social-list {
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   3. MEDIUM DEVICES (TABLET) — 768px to 991.98px
+   ========================================================================== */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  /* -- Header -- */
+  .top-contact-bar .top-contact-list li:nth-child(3) {
+    display: inline-block; /* business hours reappear once there's room */
+  }
+
+  .logo-subtitle {
+    display: none; /* keep logo compact until the nav collapses back in */
+  }
+
+  /* -- Hero: image stacks below, but not centered like phones -- */
+  .hero-section .row {
+    flex-direction: column-reverse;
+  }
+
+  .hero-content-col,
+  .hero-image-col {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero-description {
+    max-width: 100%;
+  }
+
+  .hero-image-col {
+    margin-bottom: var(--space-xl, 2rem);
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* -- Categories / product grids: 3-up feels cramped at this width -- */
+  .category-grid .col {
+    flex: 0 0 33.3333%;
+    max-width: 33.3333%;
+  }
+
+  /* -- Footer: two columns per row instead of stacked -- */
+  .footer-about-col {
+    margin-bottom: var(--space-xl, 2rem);
+  }
+}
+
+/* ==========================================================================
+   4. LARGE DEVICES — 992px to 1199.98px
+   ========================================================================== */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  /* -- Header -- */
+  .main-nav-list {
+    gap: var(--space-md, 1rem);
+  }
+
+  .main-nav-list .nav-link {
+    margin: 0 var(--space-xs, 0.5rem);
+    font-size: 0.92rem;
+  }
+
+  .logo-subtitle {
+    display: block;
+  }
+
+  /* -- Hero -- */
+  .hero-description {
+    max-width: 460px;
+  }
+
+  /* -- Featured products: 3-up reads better than a cramped 4-up here -- */
+  .product-grid .col {
+    flex: 0 0 33.3333%;
+    max-width: 33.3333%;
+  }
+}
+
+/* ==========================================================================
+   5. EXTRA LARGE — 1200px to 1399.98px
+   ========================================================================== */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .main-nav-list .nav-link {
+    margin: 0 var(--space-sm, 0.75rem);
+  }
+
+  .hero-description {
+    max-width: 500px;
+  }
+
+  .hero-banner-img {
+    max-height: 460px;
+  }
+}
+
+/* ==========================================================================
+   6. XXL DISPLAYS — 1400px and above
+   ========================================================================== */
+@media (min-width: 1400px) {
+  .container-custom {
+    max-width: 1320px;
+  }
+
+  .hero-section {
+    padding: var(--space-3xl, 4.5rem) 0;
+  }
+
+  .hero-description {
+    max-width: 540px;
+  }
+
+  .hero-banner-img {
+    max-height: 500px;
+  }
+
+  .section-title {
+    font-size: 2.6rem;
+  }
+
+  /* Slightly roomier product cards on very wide screens */
+  .product-card .card-body {
+    padding: var(--space-xl, 2rem);
+  }
+
+  .testimonial-card .card-body {
+    padding: var(--space-xl, 2rem);
+  }
+}
+
+/* ==========================================================================
+   7. ORIENTATION / ASPECT ADJUSTMENTS
+   ========================================================================== */
+@media (max-width: 767.98px) and (orientation: landscape) {
+  .hero-section {
+    padding: var(--space-lg, 1.5rem) 0;
+  }
+
+  .navbar-collapse {
+    padding-top: calc(var(--nav-height-scrolled, 60px) + var(--space-md, 1rem));
+  }
+}
+
+/* ==========================================================================
+   8. PRINT
+   ========================================================================== */
+@media print {
+  .top-contact-bar,
+  .main-navbar,
+  .hero-buttons,
+  .add-to-cart-btn,
+  .cart-icon-link,
+  .search-icon-link,
+  .footer-newsletter,
+  .back-to-top-btn,
+  .map-section {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+}

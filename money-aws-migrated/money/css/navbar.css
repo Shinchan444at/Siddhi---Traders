@@ -1,0 +1,535 @@
+/* ==========================================================================
+   SIDDHI TRADERS — navbar.css
+   Top contact bar, sticky main navigation, logo, nav links, search/cart
+   icons, mobile off-canvas menu, and dropdown scaffolding.
+   Bootstrap 5 compatible. Mobile-first. Relies on tokens from style.css
+   (--color-primary, --color-accent, --space-*, --shadow-*, --transition-*).
+   No JavaScript — JS toggles the .navbar-scrolled / .is-open classes.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. LOCAL TOKENS (fallbacks if navbar.css is loaded standalone)
+   ========================================================================== */
+:root {
+  --nav-height: 76px;
+  --nav-height-scrolled: 60px;
+  --nav-bar-bg: #14181f;
+  --nav-z: 1030;
+}
+
+/* ==========================================================================
+   2. TOP CONTACT BAR
+   ========================================================================== */
+.top-contact-bar {
+  background-color: var(--color-primary, #0057B8) !important;
+  color: var(--color-white, #fff);
+  font-size: 0.82rem;
+  font-weight: var(--fw-regular, 400);
+  letter-spacing: 0.01em;
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.top-contact-bar a {
+  color: var(--color-white, #fff);
+  opacity: 0.92;
+  transition: opacity var(--transition-fast, 150ms ease), color var(--transition-fast, 150ms ease);
+}
+
+.top-contact-bar a:hover,
+.top-contact-bar a:focus-visible {
+  color: var(--color-accent, #FF8C00);
+  opacity: 1;
+}
+
+.top-contact-bar .top-contact-list li {
+  color: var(--color-white, #fff);
+}
+
+.top-contact-bar i {
+  font-size: 0.85rem;
+}
+
+.top-contact-bar .top-social-list a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.14);
+  transition: background-color var(--transition-fast, 150ms ease), transform var(--transition-fast, 150ms ease);
+}
+
+.top-contact-bar .top-social-list a:hover,
+.top-contact-bar .top-social-list a:focus-visible {
+  background-color: var(--color-accent, #FF8C00);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   3. MAIN NAVBAR — STICKY CONTAINER
+   ========================================================================== */
+.main-navbar {
+  background-color: var(--color-white, #fff);
+  min-height: var(--nav-height);
+  padding-top: var(--space-sm, 0.75rem);
+  padding-bottom: var(--space-sm, 0.75rem);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+  z-index: var(--nav-z);
+  transition: box-shadow var(--transition-base, 250ms ease),
+              padding var(--transition-base, 250ms ease),
+              min-height var(--transition-base, 250ms ease);
+}
+
+/* Compact / elevated state — JS adds this class on scroll */
+.main-navbar.navbar-scrolled {
+  min-height: var(--nav-height-scrolled);
+  padding-top: var(--space-xs, 0.5rem);
+  padding-bottom: var(--space-xs, 0.5rem);
+  box-shadow: var(--shadow-md, 0 8px 24px rgba(0, 0, 0, 0.08));
+}
+
+.main-navbar.navbar-scrolled .logo-img {
+  height: 40px;
+}
+
+/* ==========================================================================
+   4. LOGO
+   ========================================================================== */
+.logo-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm, 0.75rem);
+  padding: 0;
+}
+
+.logo-img {
+  height: 50px;
+  width: auto;
+  transition: height var(--transition-base, 250ms ease);
+}
+
+.logo-text-group {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.logo-company-name {
+  font-size: 1.15rem;
+  font-weight: var(--fw-bold, 700);
+  color: var(--color-text, #222);
+  letter-spacing: 0.01em;
+}
+
+.logo-company-name span {
+  color: var(--color-primary, #0057B8);
+}
+
+.logo-subtitle {
+  font-size: 0.7rem;
+  font-weight: var(--fw-medium, 500);
+  color: var(--color-text-muted, #5f6b7a);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ==========================================================================
+   5. NAVIGATION LINKS
+   ========================================================================== */
+.main-nav-list {
+  gap: var(--space-lg, 1.5rem);
+}
+
+.main-nav-list .nav-link {
+  position: relative;
+  color: var(--color-text, #222);
+  font-weight: var(--fw-medium, 500);
+  font-size: 0.96rem;
+  padding: 0.5rem 0.1rem;
+  margin: 0 var(--space-sm, 0.75rem);
+  transition: color var(--transition-fast, 150ms ease);
+}
+
+/* Animated underline */
+.main-nav-list .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-accent, #FF8C00);
+  border-radius: var(--radius-pill, 50px);
+  transition: width var(--transition-base, 250ms ease);
+}
+
+.main-nav-list .nav-link:hover,
+.main-nav-list .nav-link:focus-visible {
+  color: var(--color-primary, #0057B8);
+}
+
+.main-nav-list .nav-link:hover::after,
+.main-nav-list .nav-link:focus-visible::after {
+  width: 100%;
+}
+
+/* Active page indicator */
+.main-nav-list .nav-link.active {
+  color: var(--color-primary, #0057B8);
+  font-weight: var(--fw-semibold, 600);
+}
+
+.main-nav-list .nav-link.active::after {
+  width: 100%;
+  background-color: var(--color-primary, #0057B8);
+}
+
+/* ==========================================================================
+   6. NAV ICONS — SEARCH & CART
+   ========================================================================== */
+.nav-icons-list {
+  gap: var(--space-sm, 0.75rem);
+}
+
+.nav-icons-list .nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--color-bg-light, #F5F7FA);
+  color: var(--color-text, #222);
+  font-size: 1.05rem;
+  transition: background-color var(--transition-fast, 150ms ease),
+              color var(--transition-fast, 150ms ease),
+              transform var(--transition-fast, 150ms ease);
+}
+
+/* Search icon — circular, orange accent on hover */
+.search-icon-link:hover,
+.search-icon-link:focus-visible {
+  background-color: var(--color-accent, #FF8C00);
+  color: var(--color-white, #fff);
+  transform: translateY(-2px);
+}
+
+/* Cart icon */
+.cart-icon-link:hover,
+.cart-icon-link:focus-visible {
+  background-color: var(--color-primary, #0057B8);
+  color: var(--color-white, #fff);
+  transform: translateY(-2px);
+}
+
+.cart-icon-link:hover i,
+.cart-icon-link:focus-visible i {
+  animation: none; /* keyframe animations live in animations.css */
+}
+
+/* Notification badge */
+.cart-count {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: var(--fw-semibold, 600);
+  line-height: 1;
+  background-color: var(--color-danger, #DC3545) !important;
+  border: 2px solid var(--color-white, #fff);
+  transition: transform var(--transition-fast, 150ms ease);
+}
+
+.cart-icon-link:hover .cart-count {
+  transform: scale(1.12);
+}
+
+/* ==========================================================================
+   7. NAVBAR ACTION BUTTONS (Contact / Shop Now, if placed in navbar)
+   ========================================================================== */
+.navbar-contact-btn {
+  background-color: transparent;
+  border: 2px solid var(--color-primary, #0057B8);
+  color: var(--color-primary, #0057B8);
+  font-weight: var(--fw-medium, 500);
+  font-size: 0.9rem;
+  padding: 0.45rem 1.25rem;
+  border-radius: var(--radius-pill, 50px);
+  transition: background-color var(--transition-base, 250ms ease),
+              color var(--transition-base, 250ms ease),
+              transform var(--transition-fast, 150ms ease);
+}
+
+.navbar-contact-btn:hover,
+.navbar-contact-btn:focus-visible {
+  background-color: var(--color-primary, #0057B8);
+  color: var(--color-white, #fff);
+  transform: translateY(-2px);
+}
+
+.navbar-shop-now-btn {
+  background-color: var(--color-accent, #FF8C00);
+  border: 2px solid var(--color-accent, #FF8C00);
+  color: var(--color-white, #fff);
+  font-weight: var(--fw-medium, 500);
+  font-size: 0.9rem;
+  padding: 0.45rem 1.25rem;
+  border-radius: var(--radius-pill, 50px);
+  transition: background-color var(--transition-base, 250ms ease),
+              box-shadow var(--transition-base, 250ms ease),
+              transform var(--transition-fast, 150ms ease);
+}
+
+.navbar-shop-now-btn:hover,
+.navbar-shop-now-btn:focus-visible {
+  background-color: var(--color-accent-dark, #cc7000);
+  border-color: var(--color-accent-dark, #cc7000);
+  box-shadow: var(--shadow-accent, 0 10px 24px rgba(255, 140, 0, 0.28));
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   8. MOBILE MENU TOGGLE
+   ========================================================================== */
+.navbar-toggler {
+  border: 1px solid var(--color-border, #e2e6ec);
+  border-radius: var(--radius-sm, 6px);
+  padding: 0.4rem 0.55rem;
+  transition: background-color var(--transition-fast, 150ms ease);
+}
+
+.navbar-toggler:hover {
+  background-color: var(--color-bg-light, #F5F7FA);
+}
+
+.navbar-toggler:focus-visible {
+  outline: 3px solid var(--color-accent, #FF8C00);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+.navbar-toggler-icon {
+  width: 1.3em;
+  height: 1.3em;
+}
+
+/* ==========================================================================
+   9. MOBILE / COLLAPSIBLE NAVIGATION (Bootstrap .navbar-collapse)
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  .main-navbar .container {
+    position: relative;
+  }
+
+  .navbar-collapse {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: min(82vw, 340px);
+    background-color: var(--color-white, #fff);
+    padding: calc(var(--nav-height) + var(--space-lg)) var(--space-lg) var(--space-lg);
+    box-shadow: var(--shadow-lg, 0 16px 40px rgba(0, 0, 0, 0.12));
+    transform: translateX(100%);
+    transition: transform var(--transition-slow, 400ms ease);
+    overflow-y: auto;
+    z-index: calc(var(--nav-z) + 2);
+  }
+
+  .navbar-collapse.show,
+  .navbar-collapse.collapsing {
+    transform: translateX(0);
+  }
+
+  /* Overlay behind the mobile panel */
+  .navbar-collapse.show::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+  }
+
+  body.mobile-nav-open::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-color: rgba(20, 24, 31, 0.5);
+    z-index: calc(var(--nav-z) + 1);
+    animation: none;
+  }
+
+  .main-nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin-bottom: var(--space-lg);
+  }
+
+  .main-nav-list .nav-link {
+    width: 100%;
+    padding: var(--space-md) var(--space-xs);
+    margin: 0;
+    font-size: 1.05rem;
+    border-bottom: 1px solid var(--color-border, #e2e6ec);
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+  }
+
+  .main-nav-list .nav-link::after {
+    display: none;
+  }
+
+  .main-nav-list .nav-link.active {
+    color: var(--color-primary, #0057B8);
+    background-color: var(--color-bg-light, #F5F7FA);
+    padding-left: var(--space-md);
+    border-radius: var(--radius-sm, 6px);
+  }
+
+  .nav-icons-list {
+    justify-content: flex-start;
+    border-top: 1px solid var(--color-border, #e2e6ec);
+    padding-top: var(--space-lg);
+  }
+}
+
+/* ==========================================================================
+   10. DROPDOWN SUPPORT (scaffolding for future submenus)
+   ========================================================================== */
+.dropdown-menu {
+  border: 1px solid var(--color-border, #e2e6ec);
+  border-radius: var(--radius-md, 12px);
+  box-shadow: var(--shadow-md, 0 8px 24px rgba(0, 0, 0, 0.08));
+  padding: var(--space-xs, 0.5rem);
+  margin-top: var(--space-xs, 0.5rem);
+}
+
+.dropdown-item {
+  border-radius: var(--radius-sm, 6px);
+  padding: 0.55rem var(--space-md, 1rem);
+  font-size: 0.92rem;
+  font-weight: var(--fw-regular, 400);
+  color: var(--color-text, #222);
+  transition: background-color var(--transition-fast, 150ms ease), color var(--transition-fast, 150ms ease);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus-visible {
+  background-color: var(--color-bg-light, #F5F7FA);
+  color: var(--color-primary, #0057B8);
+}
+
+.dropdown-item.active,
+.dropdown-item:active {
+  background-color: var(--color-primary, #0057B8);
+  color: var(--color-white, #fff);
+}
+
+.dropdown-divider {
+  border-color: var(--color-border, #e2e6ec);
+  margin: var(--space-xs, 0.5rem) 0;
+}
+
+/* ==========================================================================
+   11. ACCESSIBILITY
+   ========================================================================== */
+.main-navbar a:focus-visible,
+.main-navbar button:focus-visible {
+  outline: 3px solid var(--color-accent, #FF8C00);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm, 6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main-navbar,
+  .navbar-collapse,
+  .main-nav-list .nav-link,
+  .main-nav-list .nav-link::after,
+  .logo-img,
+  .nav-icons-list .nav-link {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   12. RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* -- Mobile (default, <576px) -- */
+.logo-company-name {
+  font-size: 1rem;
+}
+
+.logo-subtitle {
+  display: none;
+}
+
+/* -- Small tablets (>=576px) -- */
+@media (min-width: 576px) {
+  .logo-subtitle {
+    display: block;
+  }
+}
+
+/* -- Tablets (>=768px) -- */
+@media (min-width: 768px) {
+  .logo-company-name {
+    font-size: 1.1rem;
+  }
+
+  .top-contact-bar {
+    font-size: 0.85rem;
+  }
+}
+
+/* -- Desktop (>=992px) -- */
+@media (min-width: 992px) {
+  .main-navbar {
+    padding-top: var(--space-md, 1rem);
+    padding-bottom: var(--space-md, 1rem);
+  }
+
+  .logo-company-name {
+    font-size: 1.2rem;
+  }
+
+  .main-nav-list .nav-link {
+    font-size: 0.98rem;
+  }
+}
+
+/* -- Large desktop (>=1200px) -- */
+@media (min-width: 1200px) {
+  .main-nav-list {
+    gap: var(--space-xl, 2rem);
+  }
+
+  .logo-img {
+    height: 54px;
+  }
+
+  .main-navbar.navbar-scrolled .logo-img {
+    height: 42px;
+  }
+}
+
+/* -- Extra-large desktop (>=1400px) -- */
+@media (min-width: 1400px) {
+  .logo-company-name {
+    font-size: 1.3rem;
+  }
+}

@@ -1,0 +1,657 @@
+/* ==========================================================================
+   SIDDHI TRADERS — animations.css
+   Lightweight animation library: keyframes, utility classes, scroll-reveal
+   hooks, and component-level motion (buttons, cards, nav, hero, footer,
+   loading states). Transform/opacity only for 60fps performance.
+   Pure CSS — no JavaScript. JS only toggles classes (e.g. .reveal.active).
+   ========================================================================== */
+
+/* ==========================================================================
+   1. GLOBAL ANIMATION SETTINGS
+   ========================================================================== */
+:root {
+  /* Durations */
+  --anim-duration-fast: 200ms;
+  --anim-duration-base: 400ms;
+  --anim-duration-slow: 700ms;
+  --anim-duration-xslow: 1200ms;
+
+  /* Easing */
+  --anim-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --anim-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --anim-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --anim-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Distances used by fade/slide keyframes */
+  --anim-distance-sm: 16px;
+  --anim-distance-md: 32px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* GPU hint for elements that animate transform frequently */
+.will-animate {
+  will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   2. KEYFRAMES
+   ========================================================================== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translate3d(0, var(--anim-distance-md), 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translate3d(0, calc(var(--anim-distance-md) * -1), 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translate3d(calc(var(--anim-distance-md) * -1), 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translate3d(var(--anim-distance-md), 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale3d(0.9, 0.9, 1); }
+  to { opacity: 1; transform: scale3d(1, 1, 1); }
+}
+
+@keyframes zoomOut {
+  from { opacity: 1; transform: scale3d(1, 1, 1); }
+  to { opacity: 0; transform: scale3d(0.9, 0.9, 1); }
+}
+
+@keyframes slideUp {
+  from { transform: translate3d(0, 100%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes slideDown {
+  from { transform: translate3d(0, -100%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translate3d(0, 0, 0); }
+  40% { transform: translate3d(0, -10px, 0); }
+  60% { transform: translate3d(0, -5px, 0); }
+}
+
+@keyframes pulse {
+  0% { transform: scale3d(1, 1, 1); }
+  50% { transform: scale3d(1.08, 1.08, 1); }
+  100% { transform: scale3d(1, 1, 1); }
+}
+
+@keyframes floating {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes rotateIn {
+  from { opacity: 0; transform: rotate3d(0, 0, 1, -10deg) scale3d(0.95, 0.95, 1); }
+  to { opacity: 1; transform: rotate3d(0, 0, 1, 0deg) scale3d(1, 1, 1); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+@keyframes skeletonPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+@keyframes ripple {
+  0% { transform: scale3d(0, 0, 1); opacity: 0.45; }
+  100% { transform: scale3d(2.5, 2.5, 1); opacity: 0; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes badgePop {
+  0% { transform: scale3d(1, 1, 1); }
+  30% { transform: scale3d(1.35, 1.35, 1); }
+  100% { transform: scale3d(1, 1, 1); }
+}
+
+/* ==========================================================================
+   3. UTILITY ANIMATION CLASSES
+   ========================================================================== */
+.animate-fade {
+  animation: fadeIn var(--anim-duration-slow) var(--anim-ease-standard) both;
+}
+
+.animate-up {
+  animation: fadeInUp var(--anim-duration-slow) var(--anim-ease-out) both;
+}
+
+.animate-down {
+  animation: fadeInDown var(--anim-duration-slow) var(--anim-ease-out) both;
+}
+
+.animate-left {
+  animation: fadeInLeft var(--anim-duration-slow) var(--anim-ease-out) both;
+}
+
+.animate-right {
+  animation: fadeInRight var(--anim-duration-slow) var(--anim-ease-out) both;
+}
+
+.animate-zoom {
+  animation: zoomIn var(--anim-duration-base) var(--anim-ease-out) both;
+}
+
+.animate-bounce {
+  animation: bounce 1.8s var(--anim-ease-standard) infinite;
+}
+
+.animate-pulse {
+  animation: pulse 2s var(--anim-ease-in-out) infinite;
+}
+
+.animate-floating {
+  animation: floating 3.2s var(--anim-ease-in-out) infinite;
+}
+
+.animate-rotate-in {
+  animation: rotateIn var(--anim-duration-slow) var(--anim-ease-out) both;
+}
+
+/* Stagger helpers — pair with the classes above for sequential reveals */
+.animate-delay-1 { animation-delay: 100ms; }
+.animate-delay-2 { animation-delay: 200ms; }
+.animate-delay-3 { animation-delay: 300ms; }
+.animate-delay-4 { animation-delay: 400ms; }
+.animate-delay-5 { animation-delay: 500ms; }
+
+/* ==========================================================================
+   4. SCROLL REVEAL (JS toggles .active on intersection)
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, var(--anim-distance-md), 0);
+  transition: opacity var(--anim-duration-slow) var(--anim-ease-out),
+              transform var(--anim-duration-slow) var(--anim-ease-out);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translate3d(calc(var(--anim-distance-md) * -1), 0, 0);
+  transition: opacity var(--anim-duration-slow) var(--anim-ease-out),
+              transform var(--anim-duration-slow) var(--anim-ease-out);
+}
+
+.reveal-left.active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translate3d(var(--anim-distance-md), 0, 0);
+  transition: opacity var(--anim-duration-slow) var(--anim-ease-out),
+              transform var(--anim-duration-slow) var(--anim-ease-out);
+}
+
+.reveal-right.active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale3d(0.92, 0.92, 1);
+  transition: opacity var(--anim-duration-base) var(--anim-ease-out),
+              transform var(--anim-duration-base) var(--anim-ease-out);
+}
+
+.reveal-scale.active {
+  opacity: 1;
+  transform: scale3d(1, 1, 1);
+}
+
+/* ==========================================================================
+   5. BUTTON HOVER ANIMATIONS
+   ========================================================================== */
+.btn-primary,
+.btn-secondary,
+.btn-outline-dark,
+.btn-outline-primary,
+.add-to-cart-btn,
+.navbar-shop-now-btn,
+.navbar-contact-btn,
+.footer-newsletter-btn,
+.back-to-top-btn {
+  transition: transform var(--anim-duration-fast) var(--anim-ease-out),
+              box-shadow var(--anim-duration-base) var(--anim-ease-standard),
+              background-color var(--anim-duration-base) var(--anim-ease-standard),
+              border-color var(--anim-duration-base) var(--anim-ease-standard),
+              color var(--anim-duration-base) var(--anim-ease-standard);
+}
+
+.btn-primary:hover,
+.btn-secondary:hover,
+.btn-outline-dark:hover,
+.btn-outline-primary:hover,
+.add-to-cart-btn:hover,
+.navbar-shop-now-btn:hover,
+.navbar-contact-btn:hover {
+  transform: translate3d(0, -3px, 0);
+}
+
+.btn-primary:active,
+.btn-secondary:active,
+.btn-outline-dark:active,
+.btn-outline-primary:active,
+.add-to-cart-btn:active,
+.navbar-shop-now-btn:active,
+.navbar-contact-btn:active {
+  transform: translate3d(0, 0, 0) scale(0.97);
+  transition-duration: var(--anim-duration-fast);
+}
+
+/* Ripple container — apply .ripple-container to a button, .ripple-circle to the pseudo/injected span */
+.ripple-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple-container .ripple-circle {
+  position: absolute;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.55);
+  transform: scale3d(0, 0, 1);
+  animation: ripple 600ms var(--anim-ease-out);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   6. PRODUCT CARD ANIMATIONS
+   ========================================================================== */
+.product-card {
+  transition: transform var(--anim-duration-base) var(--anim-ease-out),
+              box-shadow var(--anim-duration-base) var(--anim-ease-standard);
+}
+
+.product-card:hover {
+  transform: translate3d(0, -8px, 0);
+}
+
+.product-card .card-img-top {
+  overflow: hidden;
+}
+
+.product-card .card-img-top img,
+.product-card img.card-img-top {
+  transition: transform var(--anim-duration-slow) var(--anim-ease-out);
+}
+
+.product-card:hover .card-img-top img,
+.product-card:hover.card-img-top {
+  transform: scale3d(1.08, 1.08, 1);
+}
+
+/* Add to Cart button reveals on hover for a cleaner resting card */
+.product-card .add-to-cart-btn {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity var(--anim-duration-base) var(--anim-ease-standard),
+              transform var(--anim-duration-base) var(--anim-ease-standard),
+              background-color var(--anim-duration-base) var(--anim-ease-standard),
+              box-shadow var(--anim-duration-base) var(--anim-ease-standard);
+}
+
+@media (min-width: 768px) {
+  .product-card.add-to-cart-reveal .add-to-cart-btn {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+
+  .product-card.add-to-cart-reveal:hover .add-to-cart-btn {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.product-discount-badge {
+  animation: badgePop var(--anim-duration-base) var(--anim-ease-bounce) both;
+}
+
+/* ==========================================================================
+   7. CATEGORY CARD ANIMATIONS
+   ========================================================================== */
+.category-card {
+  transition: transform var(--anim-duration-base) var(--anim-ease-out),
+              box-shadow var(--anim-duration-base) var(--anim-ease-standard),
+              border-color var(--anim-duration-base) var(--anim-ease-standard);
+}
+
+.category-card:hover {
+  transform: translate3d(0, -6px, 0);
+}
+
+.category-icon {
+  transition: transform var(--anim-duration-base) var(--anim-ease-bounce),
+              background-color var(--anim-duration-base) var(--anim-ease-standard),
+              color var(--anim-duration-base) var(--anim-ease-standard);
+}
+
+.category-card:hover .category-icon {
+  transform: scale3d(1.15, 1.15, 1);
+}
+
+/* ==========================================================================
+   8. BRAND LOGO ANIMATIONS
+   ========================================================================== */
+.brand-logo-img {
+  transition: filter var(--anim-duration-base) var(--anim-ease-standard),
+              opacity var(--anim-duration-base) var(--anim-ease-standard),
+              transform var(--anim-duration-base) var(--anim-ease-out);
+}
+
+.brand-logo-item:hover .brand-logo-img {
+  transform: scale3d(1.06, 1.06, 1);
+}
+
+/* ==========================================================================
+   9. NAVIGATION ANIMATIONS
+   ========================================================================== */
+.main-navbar {
+  transition: box-shadow var(--anim-duration-base) var(--anim-ease-standard),
+              padding var(--anim-duration-base) var(--anim-ease-standard),
+              min-height var(--anim-duration-base) var(--anim-ease-standard);
+}
+
+.main-navbar.navbar-scrolled {
+  animation: fadeInDown var(--anim-duration-fast) var(--anim-ease-out);
+}
+
+.main-nav-list .nav-link::after {
+  transition: width var(--anim-duration-base) var(--anim-ease-out);
+}
+
+.navbar-collapse {
+  transition: transform var(--anim-duration-slow) var(--anim-ease-in-out);
+}
+
+.search-icon-link,
+.cart-icon-link {
+  transition: background-color var(--anim-duration-fast) var(--anim-ease-standard),
+              color var(--anim-duration-fast) var(--anim-ease-standard),
+              transform var(--anim-duration-fast) var(--anim-ease-out);
+}
+
+.search-icon-link:hover,
+.cart-icon-link:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+/* Cart badge pulses briefly whenever JS adds .cart-count-updated (e.g. after add-to-cart) */
+.cart-count.cart-count-updated {
+  animation: badgePop var(--anim-duration-base) var(--anim-ease-bounce);
+}
+
+/* ==========================================================================
+   10. HERO SECTION ANIMATIONS
+   ========================================================================== */
+.hero-heading {
+  animation: fadeInUp var(--anim-duration-slow) var(--anim-ease-out) both;
+}
+
+.hero-description {
+  animation: fadeInUp var(--anim-duration-slow) var(--anim-ease-out) both;
+  animation-delay: 150ms;
+}
+
+.hero-buttons {
+  animation: fadeInUp var(--anim-duration-slow) var(--anim-ease-out) both;
+  animation-delay: 300ms;
+}
+
+.hero-image-col,
+.hero-banner-img {
+  animation: zoomIn var(--anim-duration-slow) var(--anim-ease-out) both;
+  animation-delay: 200ms;
+}
+
+/* ==========================================================================
+   11. FOOTER ANIMATIONS
+   ========================================================================== */
+.footer-links-list a,
+.footer-categories-list a,
+.footer-contact-list a {
+  transition: color var(--anim-duration-fast) var(--anim-ease-standard),
+              padding-left var(--anim-duration-fast) var(--anim-ease-standard);
+}
+
+.footer-links-list a::before,
+.footer-categories-list a::before {
+  transition: opacity var(--anim-duration-fast) var(--anim-ease-standard),
+              transform var(--anim-duration-fast) var(--anim-ease-standard);
+}
+
+.footer-social-list a {
+  transition: background-color var(--anim-duration-base) var(--anim-ease-standard),
+              transform var(--anim-duration-base) var(--anim-ease-out),
+              box-shadow var(--anim-duration-base) var(--anim-ease-standard);
+}
+
+.footer-social-list a:hover {
+  transform: translate3d(0, -4px, 0);
+}
+
+.back-to-top-btn {
+  transition: opacity var(--anim-duration-base) var(--anim-ease-standard),
+              transform var(--anim-duration-base) var(--anim-ease-standard),
+              visibility var(--anim-duration-base) var(--anim-ease-standard),
+              background-color var(--anim-duration-base) var(--anim-ease-standard);
+}
+
+.back-to-top-btn:hover {
+  transform: translate3d(0, -4px, 0);
+}
+
+/* ==========================================================================
+   12. LOADING STATES
+   ========================================================================== */
+
+/* Skeleton block — base shimmer surface for cards/images/text lines */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: #e9edf2;
+  border-radius: var(--radius-sm, 6px);
+  background-image: linear-gradient(
+    90deg,
+    #e9edf2 0px,
+    #f5f7fa 40px,
+    #e9edf2 80px
+  );
+  background-size: 600px 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+.skeleton-card {
+  width: 100%;
+  border-radius: var(--radius-md, 12px);
+  aspect-ratio: 4 / 3;
+}
+
+.skeleton-text {
+  height: 0.9em;
+  margin-bottom: var(--space-xs, 0.5rem);
+  border-radius: var(--radius-sm, 6px);
+  animation: shimmer 1.6s linear infinite, skeletonPulse 1.6s ease-in-out infinite;
+}
+
+.skeleton-text.skeleton-text-sm { width: 40%; }
+.skeleton-text.skeleton-text-md { width: 65%; }
+.skeleton-text.skeleton-text-lg { width: 90%; }
+
+.skeleton-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg-light, #F5F7FA);
+  color: var(--color-text-muted, #5f6b7a);
+  font-size: 1.5rem;
+}
+
+/* Spinner */
+.spinner {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(0, 87, 184, 0.15);
+  border-top-color: var(--color-primary, #0057B8);
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+
+.spinner-sm {
+  width: 18px;
+  height: 18px;
+  border-width: 2px;
+}
+
+.spinner-light {
+  border-color: rgba(255, 255, 255, 0.35);
+  border-top-color: var(--color-white, #fff);
+}
+
+/* ==========================================================================
+   13. ACCESSIBILITY — REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-bounce,
+  .animate-pulse,
+  .animate-floating,
+  .cart-count.cart-count-updated,
+  .product-discount-badge {
+    animation: none !important;
+  }
+
+  .reveal,
+  .reveal-left,
+  .reveal-right,
+  .reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .product-card:hover,
+  .category-card:hover,
+  .btn-primary:hover,
+  .btn-secondary:hover,
+  .footer-social-list a:hover,
+  .back-to-top-btn:hover {
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   QUICK SEARCH OVERLAY (js/search.js)
+   Injected on pages without the full products.html filter sidebar — e.g.
+   the homepage, cart, checkout, and product detail pages — so the navbar
+   search icon opens a working popup instead of a plain href="#".
+   ========================================================================== */
+.nav-search-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1090;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh 1rem 1rem;
+}
+
+.nav-search-overlay.is-open {
+  display: flex;
+}
+
+.nav-search-overlay-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.6);
+}
+
+.nav-search-overlay-panel {
+  position: relative;
+  z-index: 1;
+  width: min(92vw, 540px);
+  background-color: var(--color-white, #fff);
+  border-radius: var(--radius-md, 12px);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-lg, 0 16px 40px rgba(0, 0, 0, 0.2));
+  animation: nav-search-pop 200ms ease;
+}
+
+.nav-search-overlay-form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-search-overlay-input {
+  flex: 1 1 auto;
+}
+
+@keyframes nav-search-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-search-overlay-panel {
+    animation: none;
+  }
+}

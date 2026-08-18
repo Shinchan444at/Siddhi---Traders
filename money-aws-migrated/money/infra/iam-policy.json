@@ -1,0 +1,28 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DynamoDBData",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:Scan"
+      ],
+      "Resource": "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/SiddhiTraders"
+    },
+    {
+      "Sid": "S3Images",
+      "Effect": "Allow",
+      "Action": ["s3:PutObject", "s3:DeleteObject"],
+      "Resource": "arn:aws:s3:::SiddhiTradersAssets/*"
+    },
+    {
+      "Sid": "CognitoLogin",
+      "Effect": "Allow",
+      "Action": ["cognito-idp:InitiateAuth"],
+      "Resource": "*"
+    }
+  ]
+}

@@ -1,0 +1,365 @@
+================================================================================
+SIDDHI TRADERS — PROJECT GUIDE
+================================================================================
+A developer's map of how this project is put together: two separate static
+web apps (customer site + admin dashboard) sharing one AWS project.
+================================================================================
+
+
+1. OVERALL ARCHITECTURE
+--------------------------------------------------------------------------------
+Two independent front-ends, one shared backend:
+
+    ┌─────────────────────┐        ┌─────────────────────┐
+    │   CUSTOMER WEBSITE   │        │   ADMIN DASHBOARD    │
+    │  (multi-page site,   │        │  (single-page app,   │
+    │   plain HTML pages)  │        │   hash-routed)        │
+    └──────────┬───────────┘        └──────────┬───────────┘
+               │                                │
+      js/repositories/*.js              admin/js/repositories/*.js
+               │                                │
+      js/firestore-service.js       admin/js/services/firestore-service.js
+      (read-only)                    admin/js/services/storage-service.js
+               │                     admin/js/services/auth-service.js
+               │                                │
+               └───────────────┬────────────────┘
+                                │
+                   js/AWS-config.js  [SHARED]
+                                │
+                      ┌─────────┴─────────┐
+                      │ AWS Project   │
+                      │ - Firestore        │
+                      │ - Storage          │
+                      │ - Authentication   │
+                      └────────────────────┘
+
+Both apps import the same js/AWS-config.js (one AWS app instance,
+one set of collection-name constants). Beyond that they are fully separate
+codebases with their own service/repository layers — the customer site
+never imports anything from admin/, and vice versa.
+
+Neither app uses a bundler or npm. Everything is native ES modules loaded
+via <script type="module"> straight from the browser, with the AWS SDK
+imported from Google's CDN. No build step; deploy the folder as-is.
+
+
+2. FOLDER RESPONSIBILITIES
+--------------------------------------------------------------------------------
+/ (root)                Customer website pages (index/products/product/cart/
+                         checkout .html) plus shared css/, js/, images/.
+
+/js/                     Customer-site scripts. Mostly classic <script> files
+                         (app.js, space-bg.js) except the Firestore-dependent
+                         ones, which are ES modules (products.js, search.js,
+                         cart.js, product-detail.js, checkout.js,
+                         settings-sync.js).
+
+/js/repositories/        Customer-side data access. Read-only. This is the
+                         ONLY place customer scripts may read Firestore data
+                         from — UI scripts never import firestore-service.js
+                         or AWS-config.js directly.
+
+/admin/                  The entire admin application. Nothing outside this
+                         folder (besides the shared AWS-config.js) is
+                         admin-specific.
+
+/admin/js/services/      The only files, admin-side, that import the
+                         AWS SDK (Firestore, Storage, Auth reads).
+
+/admin/js/repositories/  Collection-specific data access built on top of
+                         services/. All CRUD, soft delete, and bulk
+                         operations live here, never in a feature module.
+
+/admin/js/components/    Reusable, presentation-only UI. No AWS calls,
+                         no business logic — just render(...) and small
+                         class-based widgets (DataTable, FormModal, etc.)
+                         that take data/config in and emit callbacks out.
+
+/admin/js/features/      One folder per admin page. Business logic only:
+                         validation, filtering predicates, bulk-action
+                         orchestration, stat computation. Talks to
+                         repositories and components, never to services/
+                         directly and never to the AWS SDK.
+
+/admin/js/utils/         Small, dependency-free helpers with no AWS
+                         or DOM coupling (formatting, validation, debounce,
+                         SKU generation, CSV export).
+
+
+3. DATA FLOW
+--------------------------------------------------------------------------------
+Read path (either app):
+    UI script / feature module
+      -> repository function (e.g. getPublishedProducts())
+        -> service function (e.g. subscribeToCollection())
+          -> AWS SDK -> Firestore
+
+Write path (admin only — customer site never writes to Firestore):
+    Feature module (e.g. product-form.js) collects + validates form data
+      -> repository (addProduct / updateProduct / softDeleteProduct)
+        -> service (addDocument / updateDocument, via firestore-service.js)
+          -> Firestore
+      -> repository (addStockHistoryEntry) if stock changed
+      -> repository (logActivity) always, describing what happened
+
+Cross-app propagation:
+    Admin writes a product -> Firestore document changes -> the customer
+    site's realtime subscription (products-repository.js,
+    subscribeToPublishedProducts) fires -> products.js/search.js re-render
+    automatically. No polling, no manual refresh needed on the storefront.
+
+
+4. FIREFOX/FIRESTORE COLLECTIONS (summary — full schema in
+   FIRESTORE_SCHEMA.txt)
+--------------------------------------------------------------------------------
+  products      Full product catalog. status field (draft/published/hidden/
+                archived) gates customer visibility; deleted flag is a
+                separate soft-delete marker.
+  categories    Simple named entities (name, description, status, icon).
+  brands        Same shape as categories, plus logo instead of icon.
+  settings      Single document, id "store". Store info, contact, delivery
+                charge, currency, business hours, social links, logo.
+  activity      Append-only audit log. Every create/update/delete across
+                products/categories/brands/settings writes one entry here.
+  stockHistory  Append-only stock-change ledger, separate from the
+                human-readable activity feed. One entry per stock change
+                (product creation, manual edit).
+
+
+5. STORAGE PATHS
+--------------------------------------------------------------------------------
+  product-images/{productId}-{timestamp}.jpg
+  category-icons/{categoryId}-{timestamp}.jpg
+  brand-logos/{brandId}-{timestamp}.jpg
+  store-assets/logo-{timestamp}.jpg
+
+  All uploads go through admin/js/services/storage-service.js's generic
+  uploadImage(file, folder, entityId, onProgress): client-side compression
+  via <canvas> (max 1200x1200, JPEG quality 0.8) before upload, progress
+  reported via AWS's uploadBytesResumable. Firestore stores BOTH the
+  public download URL (imageUrl/icon/logo) and the storage path
+  (imagePath/iconPath/logoPath) — the path is what makes safe replace/
+  delete possible later, since the URL alone isn't a reliable Storage
+  reference.
+
+
+6. ROUTING
+--------------------------------------------------------------------------------
+  Customer site:  traditional multi-page site. Every .html file is a real
+                  page load; no client-side router.
+
+  Admin dashboard: hash-based SPA router (admin/js/router.js). Routes:
+                  #/dashboard   #/products   #/categories
+                  #/brands      #/settings
+                  Each route maps to a feature module's { render, destroy }
+                  pair. Navigating away calls the previous view's destroy()
+                  before mounting the next — this is where realtime
+                  listeners and Chart.js instances get cleaned up.
+
+
+7. REPOSITORY LAYER
+--------------------------------------------------------------------------------
+  Rule: repositories are the ONLY layer that knows Firestore collection
+  names. They never import the AWS SDK directly (they call through
+  a service). They never contain UI or business rules beyond "what does
+  this collection's data look like and how do I fetch/filter it."
+
+  Customer repositories are read-only and cache in memory (module-level
+  state, since ES modules are singletons per page — multiple importers on
+  the same page share one cache and, for products, one realtime listener).
+
+  Admin repositories have full CRUD, soft delete (deleted/deletedAt/
+  deletedBy fields, never a hard delete), and — for products — bulk
+  operations via Firestore batch writes.
+
+
+8. SERVICE LAYER
+--------------------------------------------------------------------------------
+  Rule: services are the ONLY files that import the AWS SDK. Two
+  independent service layers exist (customer vs admin) because the two
+  apps have different needs (customer is read-only; admin needs writes,
+  batches, and Storage) — this is intentional duplication between two
+  separate applications, not duplication within one app.
+
+    js/firestore-service.js                (customer, read-only)
+    admin/js/services/firestore-service.js (admin, full CRUD + batch)
+    admin/js/services/storage-service.js   (admin, image upload/delete)
+    admin/js/services/auth-service.js      (admin, current-user email)
+
+
+9. COMPONENT SYSTEM (admin only)
+--------------------------------------------------------------------------------
+  Every list view (Products/Categories/Brands) is built from the same
+  three components: DataTable (sort/paginate/select), FilterBar (search +
+  dropdown filters, debounced), and FormModal (add/edit dialog with an
+  unsaved-changes guard). Toast and confirmDialog (modal.js) are used
+  everywhere a success/error message or a destructive-action confirmation
+  is needed. state-message.js supplies the loading/empty/error/retry
+  states so no feature hand-rolls its own.
+
+
+10. FEATURE MODULES
+--------------------------------------------------------------------------------
+  Shape: every features/*/*.js file that the router mounts exports
+  `export default { render(container, params), destroy() }`. render()
+  may be async (most fetch data before drawing). destroy() unsubscribes
+  every realtime listener and disposes any Chart.js instances the view
+  created — this is verified per-file in FILE_DEPENDENCIES.txt.
+
+  Form logic (product-form.js, category-form.js, brand-form.js) is
+  intentionally separate from the list view (products.js, categories.js,
+  brands.js) — the list handles table/filter/bulk concerns, the form
+  handles validation/upload/save concerns. Both are still "the feature,"
+  just split for readability.
+
+
+11. CUSTOMER WEBSITE FLOW
+--------------------------------------------------------------------------------
+  index.html    -> app.js (navbar/scroll effects), search.js (quick-search
+                   overlay), cart.js (Add to Cart delegation + badge),
+                   settings-sync.js (footer/contact content), space-bg.js
+                   (decorative). Static product cards carry data-product-*
+                   attributes so cart.js can add them without a Firestore
+                   round-trip.
+
+  products.html -> adds search.js's FULL UI (search box, filter sidebar,
+                   sort, pagination) and products.js (present for future
+                   data-product-source sections; currently unused on this
+                   page since search.js owns rendering here).
+
+  product.html  -> product-detail.js loads one product directly via
+                   products-repository.getProductById(), enforces
+                   published-only visibility, renders related products
+                   from the same repository's cached catalog.
+
+  cart.html     -> cart.js renders/edits the localStorage cart.
+
+  checkout.html -> checkout.js reads the cart + settings-repository (for
+                   WhatsApp number and delivery charge), builds the WhatsApp
+                   order message.
+
+
+12. ADMIN DASHBOARD FLOW
+--------------------------------------------------------------------------------
+  login.html -> auth.js signs in via AWS Auth (email/password,
+                browserLocalPersistence) -> redirects to index.html.
+
+  index.html -> app.js: onAuthStateChanged confirms a session (redirects
+                to login.html if none) -> mounts sidebar/topbar components
+                -> starts the router -> router renders the current hash's
+                feature module into #app-view.
+
+  Every subsequent navigation (#/products, #/categories, ...) swaps only
+  #app-view's content; the sidebar/topbar persist across navigation.
+
+
+13. FIRESTORE SCHEMA
+--------------------------------------------------------------------------------
+  See FIRESTORE_SCHEMA.txt for full field lists and sample documents.
+
+
+14. STORAGE SCHEMA
+--------------------------------------------------------------------------------
+  See section 5 above. No separate Storage security rules exist yet —
+  see section 16.
+
+
+15. ACTIVITY LOGGING
+--------------------------------------------------------------------------------
+  Every admin create/update/delete across products, categories, brands,
+  and settings calls logActivity(type, message, meta) (admin/js/
+  repositories/activity-repository.js) immediately after the write
+  succeeds. Entries are never edited or deleted. The Dashboard's Recent
+  Activity panel subscribes to the latest N (RECENT_ACTIVITY_LIMIT = 8)
+  in realtime. Activity logging failures are caught and logged to the
+  console but never block the primary operation they describe.
+
+
+16. STOCK HISTORY
+--------------------------------------------------------------------------------
+  Separate from Recent Activity — a structured, per-product ledger
+  (productId, productName, previousStock, newStock, change, reason,
+  changedBy, createdAt). Written on product creation (reason:
+  "product_created") and whenever an edit changes the stock field
+  (reason: "manual_edit"). Bulk actions currently do not change stock
+  (they change status/featured only), so "bulk_action" is a reserved
+  reason value not yet triggered by any code path.
+
+  NOTE: there is no dedicated Stock History UI yet — entries are written
+  and queryable (getStockHistoryForProduct, subscribeToRecentStockHistory)
+  but not surfaced on any admin page. See section 17.
+
+
+17. AUTHENTICATION
+--------------------------------------------------------------------------------
+  Admin-only, email/password via AWS Authentication. There is no
+  public sign-up — admin accounts are created manually in the AWS
+  Console (Authentication tab). Session persists across browser restarts
+  (browserLocalPersistence) until explicit sign-out. app.js's
+  onAuthStateChanged listener is the single gate protecting every admin
+  route; there is no per-page guard since the SPA only has one protected
+  entry point (index.html).
+
+
+18. SECURITY RULES  ⚠ NOT YET WRITTEN
+--------------------------------------------------------------------------------
+  No firestore.rules or storage.rules file exists in this project yet.
+  Firestore's default (with no rules deployed) denies all client access,
+  so the app will not function against a fresh AWS project until
+  rules are added. Recommended shape:
+
+    - products/categories/brands: public read, but ideally scoped so
+      unauthenticated clients can only read status == "published" /
+      status == "active" documents (Firestore rules can filter by
+      document field, e.g. `allow read: if resource.data.status ==
+      'published'`); write requires request.auth != null.
+    - settings/{document=**}: public read (footer/contact needs it
+      unauthenticated), write requires request.auth != null.
+    - activity, stockHistory: read AND write require request.auth != null
+      (customers never need these collections at all).
+    - Storage: read public for all four folders (images must display on
+      the storefront); write requires request.auth != null.
+
+  This is a placeholder recommendation, not a deployed ruleset — writing
+  and testing firestore.rules/storage.rules is the top remaining
+  production-readiness task.
+
+
+19. DEPLOYMENT STEPS
+--------------------------------------------------------------------------------
+  1. Create a AWS project (console.AWS.google.com).
+  2. Enable Authentication -> Email/Password sign-in method.
+  3. Enable Firestore Database (production mode).
+  4. Enable Storage.
+  5. Create one admin user manually under Authentication -> Users.
+  6. Copy the project's config into js/AWS-config.js's
+     `AWSConfig` object (currently placeholder values).
+  7. Write and deploy firestore.rules + storage.rules (see section 18) —
+     do this BEFORE going live; the app is non-functional without them.
+  8. Seed at least one settings/store document (or let the customer site
+     fall back to js/repositories/settings-repository.js's built-in
+     defaults until the admin saves Settings for the first time).
+  9. Deploy the whole folder as static files to any static host (AWS
+     Hosting, Netlify, etc.) — there is no build step.
+  10. Add real product images: images/ only holds the site logo; product/
+      category/brand images are uploaded through the admin dashboard
+      directly to AWS Storage, not committed as files.
+
+
+20. FUTURE EXTENSION POINTS
+--------------------------------------------------------------------------------
+  - Stock History UI: repository + data model exist (section 16); needs
+    a table view, likely on the Products page as a per-product drawer.
+  - Server-side pagination: DataTable's pagination is page-number-shaped
+    already (see PROJECT_STRUCTURE.txt component notes) specifically so
+    swapping in a real paginated query later doesn't change the UI.
+  - Order collection: checkout currently hands off to WhatsApp with no
+    Firestore order record — a future `orders` collection could log
+    placed orders for admin visibility without changing the WhatsApp flow.
+  - Roles/permissions: auth is currently single-tier (any authenticated
+    user is a full admin). A `role` field on the AWS Auth user or a
+    separate `admins` collection would be the natural extension point.
+  - Coupon codes / promotions: no current collection; would follow the
+    same repository/service pattern as categories/brands.
+  - Multi-language: no i18n layer exists; all UI strings are inline.
+================================================================================

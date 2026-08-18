@@ -1,0 +1,373 @@
+================================================================================
+SIDDHI TRADERS — CHANGELOG
+================================================================================
+Every file created, modified, or removed over the course of this project,
+grouped by category. "Modified" lists describe the file's original state
+(from the single-page project this build started from) vs. its current
+state — several files went through multiple rewrites across the project's
+phases (customer pages -> space theme -> admin dashboard -> Firestore
+migration); this reflects the net, final change, not every intermediate
+draft.
+================================================================================
+
+
+--------------------------------------------------------------------------------
+CREATED
+--------------------------------------------------------------------------------
+
+Customer website — pages
+  products.html              Full catalog page: search, filter sidebar, grid,
+                              pagination placeholder — didn't exist before.
+  product.html                Single product detail page — didn't exist before.
+  cart.html                   Shopping cart page — didn't exist before.
+  checkout.html                Checkout page (customer details, payment method,
+                              WhatsApp order placement) — didn't exist before.
+
+Customer website — scripts
+  js/products.js               ProductManager: opt-in dynamic product sections.
+  js/search.js                 SearchManager: search/filter/sort + quick-search
+                              overlay for pages without the full filter UI.
+  js/cart.js                   CartManager: localStorage cart, Add to Cart
+                              delegation, badge sync.
+  js/product-detail.js         product.html's page-specific rendering logic.
+  js/checkout.js               checkout.html's order-summary + WhatsApp
+                              message-building logic.
+  js/space-bg.js               Animated canvas star field (grows on scroll) +
+                              CSS-driven drifting planets, per the "outer
+                              space" visual redesign request.
+  js/settings-sync.js          Syncs phone/email/hours/social links from
+                              Firestore settings into existing footer markup.
+
+Customer website — styles
+  css/space-theme.css          Cosmic page background, star/planet styling,
+                              brighter color-token overrides for the visual
+                              redesign.
+
+Shared / Firebase foundation
+  js/firebase-config.js        Single Firebase app init + COLLECTIONS constant,
+                              imported by both customer and admin code.
+  js/firestore-service.js      Customer-side read-only Firestore SDK wrapper —
+                              the only customer file allowed to import the
+                              Firebase SDK.
+
+Customer website — repositories
+  js/repositories/products-repository.js     Published-only products; shared
+                                              in-memory cache + one multiplexed
+                                              realtime listener per page.
+  js/repositories/categories-repository.js   Active categories, cached read.
+  js/repositories/brands-repository.js       Active brands, cached read.
+  js/repositories/settings-repository.js     Store settings, cached read with
+                                              safe hardcoded fallback defaults.
+
+Admin dashboard — entry points
+  admin/login.html              Admin sign-in page.
+  admin/index.html               SPA shell (sidebar + topbar + router mount).
+  admin/css/admin-theme.css      Dark glassmorphism theme shared by every
+                              admin page.
+  admin/js/app.js                SPA bootstrap: auth check, shell mount,
+                              router start.
+  admin/js/router.js              Minimal hash-based SPA router.
+  admin/js/auth.js               Login form handling (Firebase Auth sign-in).
+  admin/js/constants.js          Centralized routes, nav items, storage paths,
+                              activity types, product status, stock
+                              thresholds, bulk actions, debounce/page-size
+                              defaults — single source of truth app-wide.
+
+Admin dashboard — services (Firebase SDK layer)
+  admin/js/services/firestore-service.js   Generic Firestore CRUD, batch
+                                            update, single-document, and
+                                            realtime-subscribe helpers.
+  admin/js/services/storage-service.js     Image compression + Storage
+                                            upload/delete, generalized to one
+                                            uploadImage() reused by every
+                                            entity type.
+  admin/js/services/auth-service.js        Thin wrapper for the current
+                                            admin's email (createdBy/
+                                            updatedBy/deletedBy fields).
+
+Admin dashboard — repositories
+  admin/js/repositories/products-repository.js       Full CRUD, soft delete,
+                                                       SKU uniqueness check,
+                                                       bulk update/delete.
+  admin/js/repositories/categories-repository.js     Full CRUD, soft delete.
+  admin/js/repositories/brands-repository.js         Full CRUD, soft delete.
+  admin/js/repositories/settings-repository.js       Single-document read/save.
+  admin/js/repositories/activity-repository.js       logActivity() +
+                                                       subscribeToRecentActivity().
+  admin/js/repositories/stock-history-repository.js  Stock-change ledger.
+
+Admin dashboard — components (reusable UI)
+  admin/js/components/sidebar.js        Nav rendering + active-link state.
+  admin/js/components/topbar.js         Page title/breadcrumb + user menu.
+  admin/js/components/stat-card.js      Dashboard metric cards.
+  admin/js/components/data-table.js     Sortable, paginated, selectable table.
+  admin/js/components/filter-bar.js     Debounced search + dropdown filters.
+  admin/js/components/form-modal.js     Add/edit modal shell with unsaved-
+                                         changes guard.
+  admin/js/components/image-upload.js   Live preview + progress bar widget.
+  admin/js/components/modal.js          Confirm/cancel dialog.
+  admin/js/components/toast.js          Success/error notifications.
+  admin/js/components/state-message.js  Loading skeleton / empty / error /
+                                         retry states.
+
+Admin dashboard — utils
+  admin/js/utils/format.js       formatCurrency / formatRelativeTime / formatDate.
+  admin/js/utils/validation.js   required / numeric / validateForm.
+  admin/js/utils/sku.js          generateSku() — auto SKU suggestion.
+  admin/js/utils/debounce.js     Shared debounce().
+  admin/js/utils/csv-export.js   buildCsv() / downloadCsv() for bulk export.
+
+Admin dashboard — feature modules
+  admin/js/features/dashboard/dashboard.js         Stats, Chart.js graphs,
+                                                     realtime activity + latest
+                                                     products feed.
+  admin/js/features/products/products.js           Products list view.
+  admin/js/features/products/product-form.js       Products add/edit form,
+                                                     image upload, stock
+                                                     history + activity logging.
+  admin/js/features/categories/categories.js       Categories list view.
+  admin/js/features/categories/category-form.js    Categories add/edit form.
+  admin/js/features/brands/brands.js               Brands list view.
+  admin/js/features/brands/brand-form.js           Brands add/edit form.
+  admin/js/features/settings/settings.js           Single-document settings
+                                                     editor.
+
+
+--------------------------------------------------------------------------------
+MODIFIED
+--------------------------------------------------------------------------------
+
+index.html
+  - Restructured product/nav markup preserved; added space-theme.css and
+    space-bg.js for the cosmic visual redesign.
+  - Fixed the cart icon's href="#" -> "cart.html" (it never linked anywhere).
+  - Removed the broken js/ui.js <script> reference (file never existed).
+  - Added data-product-id/name/brand/price/image to the 8 static homepage
+    "Add to Cart" buttons — they had no data-product-id at all, so clicking
+    them silently did nothing; this was the root cause of an empty cart.
+  - Changed those buttons' type="submit" -> type="button" (they sit outside
+    any <form>; submit was semantically incorrect, flagged in the initial
+    review).
+  - Script tags for search.js/cart.js converted to type="module" and
+    settings-sync.js added, as part of the Firestore migration.
+
+css/animations.css
+  - Added the missing .nav-search-overlay/-backdrop/-panel/-form styles.
+    search.js was already building this overlay in JS, but it had never
+    been styled, so the navbar search icon was effectively non-functional
+    on every page except the homepage.
+
+js/firebase-config.js
+  - Added "stockHistory" to COLLECTIONS once the Products feature needed it.
+  - Updated a stale comment that referenced the (now-removed) products.json
+    migration as future work.
+
+js/cart.js
+  - addItem() now accepts an optional explicit-details argument so static
+    cards (like the homepage's) that aren't sourced from the catalog can
+    still add correct name/price/image without a Firestore lookup.
+  - Catalog enrichment (loadCatalogForEnrichment) switched from fetching
+    data/products.json to calling products-repository.getPublishedProducts()
+    — reuses the same in-memory cache products.js/search.js populate.
+  - Converted to an ES module (required for the Firestore import).
+
+js/checkout.js
+  - WhatsApp number and delivery charge switched from a hardcoded constant
+    to values read from settings-repository.getStoreSettings(), so the
+    admin's Settings page actually controls them.
+  - Converted to an ES module.
+
+products.html, product.html, cart.html, checkout.html
+  - Script tags for the Firestore-dependent scripts (products.js, search.js,
+    cart.js, product-detail.js, checkout.js) converted to type="module".
+  - Added the missing search.js include to cart.html, checkout.html, and
+    product.html — it had never been included on those three pages, so the
+    navbar search icon could not have worked there at all.
+  - Removed the now-unused products.js include from product.html (the
+    rewritten product-detail.js talks to the repository directly and no
+    longer waits on ProductManager).
+  - Added settings-sync.js to all four pages.
+
+admin/js/auth.js
+  - Redirect target changed from the original per-page "dashboard.html"
+    plan to "index.html" once the project moved to a single-page-app shell.
+
+admin/js/constants.js
+  - Grew across the Products/Categories/Brands/Settings build-out: added
+    PRODUCT_STATUS, STATUS_DISPLAY, STOCK_LEVEL_FILTERS, BULK_ACTIONS,
+    STOCK_HISTORY_REASONS, SEARCH_DEBOUNCE_MS, additional ACTIVITY_TYPES
+    (stock/image/price changes), and STORAGE_PATHS entries for category
+    icons, brand logos, and the store logo.
+
+admin/js/services/firestore-service.js
+  - Added queryByField() and batchUpdateDocuments() so the Products
+    repository's SKU-uniqueness check and bulk actions never need to
+    import the Firebase SDK directly.
+  - Added setDocument() and subscribeToDocument() for the Settings
+    feature's single-document (settings/store) read/write shape.
+
+admin/js/services/storage-service.js
+  - uploadProductImage() reworked to return { url, path } (not just a URL),
+    since Firestore needs the exact Storage path to safely delete/replace
+    an image later.
+  - Generalized into one uploadImage(file, folder, entityId, onProgress)
+    function, with uploadProductImage/uploadCategoryIcon/uploadBrandLogo/
+    uploadStoreLogo as thin wrappers — avoids duplicating the
+    compression+upload+progress logic four times.
+
+admin/js/components/data-table.js
+  - Rebuilt to add row selection (checkboxes + "select all") for the
+    Products bulk-actions bar, and true multi-column sort (Shift+click a
+    header to add a secondary/tertiary sort key) — the original version
+    only supported single-column sort and no selection.
+
+admin/css/admin-theme.css
+  - Added product status badge classes (draft/published/hidden/archived)
+    and the .bulk-actions-bar styles once the Products feature needed them.
+
+admin/js/repositories/products-repository.js
+  - Rewritten from a minimal read/write wrapper into the full-featured
+    repository the "production-ready inventory management" requirements
+    needed: soft delete (deleted/deletedAt/deletedBy), skuExists() dup
+    check, bulkUpdateProducts()/bulkSoftDeleteProducts() via Firestore
+    batch writes — and refactored to route every call through
+    firestore-service.js instead of importing the Firebase SDK directly,
+    to keep the service/repository boundary intact.
+
+admin/js/repositories/categories-repository.js, brands-repository.js
+  - Started as minimal read-only helpers (for the Products form's
+    category/brand datalists) and were later rewritten with full CRUD +
+    soft delete once Categories and Brands became their own features.
+
+
+--------------------------------------------------------------------------------
+REMOVED
+--------------------------------------------------------------------------------
+
+data/products.json
+  Reason: the customer catalog now comes entirely from Firestore via
+  js/repositories/products-repository.js. Keeping this file would have
+  been dead weight and a stale-data risk (edits in the admin dashboard
+  would never have reached it). No remaining code references it.
+
+admin/js/auth-guard.js
+  Reason: superseded when the admin app became a single-page application.
+  With only one protected entry point (admin/index.html) instead of one
+  HTML page per feature, a single auth check in admin/js/app.js replaced
+  the need for a per-page guard script.
+
+admin/js/services/activity-service.js
+  Reason: relocated to admin/js/repositories/activity-repository.js. It
+  performed collection-specific reads/writes (the "activity" collection),
+  which is repository-layer work under this project's architecture —
+  services/ is reserved strictly for files that import the Firebase SDK
+  directly. The file's contents moved; nothing was lost.
+================================================================================
+
+
+--------------------------------------------------------------------------------
+CLEANUP PASS (post-audit)
+--------------------------------------------------------------------------------
+The three files below were listed as REMOVED earlier in this file, but an
+audit found they were still physically present on disk (unused, but not
+actually deleted). They have now been deleted for real, confirmed unused
+by static import analysis first:
+
+  admin/js/auth-guard.js               not <script>-included by
+                                        admin/index.html or admin/login.html
+  admin/js/services/activity-service.js  not imported anywhere; superseded
+                                        by admin/js/repositories/
+                                        activity-repository.js
+  data/products.json                   not fetched by any code; only
+                                        mentioned in historical comments
+
+Also removed: the empty top-level "New folder/" temp directory.
+
+Fixed — broken image paths (every page referenced .svg files that only
+ever existed as .png on disk):
+  images/logo.svg                 -> images/logo.png
+  images/brands/asian-paints.svg  -> images/brands/asian-paints.png
+  images/brands/berger.svg        -> images/brands/berger.png
+  images/brands/indigo.svg        -> images/brands/indigo.png
+  images/brands/birla-white.svg   -> images/brands/birla-white.png
+  Updated in: index.html, products.html, product.html, cart.html,
+  checkout.html, about.html, contact.html, admin/login.html, and the admin
+  JS files that reference the logo as a placeholder/fallback image
+  (admin/js/components/sidebar.js, admin/js/components/image-upload.js,
+  admin/js/features/categories/categories.js,
+  admin/js/features/brands/brands.js,
+  admin/js/features/products/products.js,
+  admin/js/features/dashboard/dashboard.js).
+
+Fixed — about.html and contact.html were loading js/search.js and
+js/cart.js as classic scripts even though both files contain top-level
+`import` statements, which silently fails in the browser (a syntax error,
+search/cart do not run at all on either page). Both script tags now have
+type="module". js/ui.js (contact.html only) has no imports and correctly
+remains a classic script.
+
+Added — js/settings-sync.js to about.html and contact.html (as
+type="module", after cart.js, matching the script order already used on
+cart.html/checkout.html/etc.). It was previously missing from these two
+pages, so their footer/contact-bar phone, email, hours, and social links
+never reflected live Settings data. settings-sync.js works by matching
+existing tel:/mailto:/aria-label selectors already present in both pages'
+markup — no HTML structure was changed.
+
+Documented — about.html, contact.html, and js/ui.js, none of which
+appeared in PROJECT_STRUCTURE.txt or FILE_DEPENDENCIES.txt previously
+(see those files for details). Also documented the actual images/
+contents in PROJECT_STRUCTURE.txt, replacing the logo.svg/logo-v2.svg
+entries that didn't correspond to any file on disk.
+
+Created — ARCHITECTURE.md, reflecting the project as it exists after this
+cleanup pass.
+================================================================================
+
+
+--------------------------------------------------------------------------------
+HOMEPAGE FEATURED PRODUCTS — FIRESTORE MIGRATION
+--------------------------------------------------------------------------------
+The 8 hard-coded "Featured Products" cards on index.html (product1.jpg
+through product8.jpg, ids "static-1".."static-8") have been replaced by
+the existing Firestore-backed rendering mechanism already built into
+js/products.js, but never previously wired up on this page (it was
+loaded on products.html only, where nothing used it either — the
+data-product-source opt-in mechanism was fully built but had not been
+activated anywhere in the project until now).
+
+Changed:
+  index.html
+    - The featured-products <div class="row ... product-grid"> now
+      carries data-product-source="featured" data-product-limit="8"
+      aria-live="polite", and its 8 static <div class="col"> cards were
+      removed (ProductManager.renderProducts() replaces the container's
+      content via innerHTML once the catalog loads, same as it already
+      does on any other page using this mechanism).
+    - Added <script type="module" src="js/products.js"> (index.html
+      never loaded this file before), placed in the same relative order
+      already used on products.html: app.js, products.js, search.js,
+      cart.js, settings-sync.js, space-bg.js.
+
+Not changed — no new code was written:
+  js/products.js, js/cart.js, js/product-detail.js,
+  js/repositories/products-repository.js were used exactly as they
+  already existed. Cards are generated by the existing
+  ProductManager.createCard(), filtered by the existing
+  filterProducts("featured") (p.featured === true), capped at 8 by the
+  existing data-product-limit handling, use the existing image fallback
+  (imageUrl || image || 'images/products/placeholder.jpg' — this
+  fallback file does not currently exist on disk; pre-existing gap, not
+  introduced by this change), and the existing empty-state message ("No
+  products to show yet.") if no product is currently featured. Add to
+  Cart, the cart badge, and product.html?id=... links all continue to
+  work through the same event-delegated, data-product-id-based paths
+  cart.js and product-detail.js already used — no cart or product-detail
+  logic was touched. No second Firestore listener was introduced:
+  products.js and search.js already shared one multiplexed subscription
+  via products-repository.js on products.html; index.html now shares
+  that same mechanism.
+
+images/hero-banner.jpg was intentionally left untouched — to be handled
+in a separate pass.
+================================================================================

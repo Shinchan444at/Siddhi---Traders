@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Siddhi Traders</title>
+    <meta name="description" content="Learn about Siddhi Traders — a trusted paint and hardware store in Rustampur, Gorakhpur, owned by Chandrashekhar Gupta.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <!-- Custom Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- ==================== TOP CONTACT BAR ==================== -->
+    <div class="top-contact-bar bg-dark text-light py-2" id="top-contact-bar">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <ul class="list-inline mb-0 top-contact-list">
+                        <li class="list-inline-item me-4">
+                            <a href="tel:+919919215455" class="text-light text-decoration-none" aria-label="Call Siddhi Traders">
+                                <i class="bi bi-telephone-fill me-1" aria-hidden="true"></i>+91 9919215455
+                            </a>
+                        </li>
+                        <li class="list-inline-item me-4">
+                            <a href="mailto:suryanshg2680@gmail.com" class="text-light text-decoration-none" aria-label="Email Siddhi Traders">
+                                <i class="bi bi-envelope-fill me-1" aria-hidden="true"></i>suryanshg2680@gmail.com
+                            </a>
+                        </li>
+                        <li class="list-inline-item">
+                            <span aria-label="Business hours">
+                                <i class="bi bi-clock-fill me-1" aria-hidden="true"></i>9:00 AM - 8:00 PM (Open Every Day)
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-4 text-md-end d-none d-md-block">
+                    <ul class="list-inline mb-0 top-social-list">
+                        <li class="list-inline-item">
+                            <a href="#" class="text-light" aria-label="Visit our Facebook page"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="#" class="text-light" aria-label="Visit our Instagram page"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="#" class="text-light" aria-label="Chat with us on WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top main-navbar" id="main-navbar" aria-label="Main navigation">
+            <div class="container">
+                <a class="navbar-brand logo-brand" href="index.html" aria-label="Siddhi Traders Home">
+                    <img src="images/logo.png" alt="Siddhi Traders Logo" class="logo-img" height="50">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbarContent" aria-controls="mainNavbarContent" aria-expanded="false" aria-label="Toggle navigation menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavbarContent">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0 main-nav-list">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="products.html">Products</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html#product-categories">Categories</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="about.html">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav nav-icons-list align-items-center">
+                        <li class="nav-item">
+                            <a class="nav-link search-icon-link" href="#" aria-label="Open search">
+                                <i class="bi bi-search" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link cart-icon-link position-relative" href="cart.html" aria-label="View shopping cart">
+                                <i class="bi bi-cart3" aria-hidden="true"></i>
+                                <span class="badge rounded-pill bg-danger cart-count" aria-label="0 items in cart">0</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content">
+
+        <!-- ==================== PAGE HEADER / BREADCRUMB ==================== -->
+        <section class="page-header-section py-4 bg-light border-bottom" aria-label="Page heading">
+            <div class="container">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-2">
+                        <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">About Us</li>
+                    </ol>
+                </nav>
+                <h1 class="h3 mb-0">About Siddhi Traders</h1>
+            </div>
+        </section>
+
+        <!-- ==================== OUR STORY ==================== -->
+        <section class="about-story-section py-5" aria-label="Our story">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <img src="images/about/store-front.jpg" alt="Siddhi Traders storefront in Rustampur, Gorakhpur" class="img-fluid rounded-3 shadow-sm">
+                    </div>
+                    <div class="col-lg-6">
+                        <h2 class="section-title mb-3">Our Story</h2>
+                        <p>
+                            Siddhi Traders was founded by <strong>Chandrashekhar Gupta</strong> in Rustampur, Gorakhpur,
+                            with a simple goal: make it easy for local families, painters, and contractors to find
+                            genuine paints and hardware without the guesswork.
+                        </p>
+                        <p>
+                            Over the years, we've grown into a trusted neighbourhood store stocking trusted brands
+                            like Asian Paints, Berger, Indigo, and Birla White — alongside primers, putty,
+                            waterproofing compounds, brushes, rollers, and everyday hardware essentials.
+                        </p>
+                        <p>
+                            We're now bringing that same trust online, so you can browse our full catalog, check
+                            prices, and place an order from home — with the same honest advice you'd get walking
+                            into our shop.
+                        </p>
+                        <a href="products.html" class="btn btn-primary mt-2">Browse Our Products</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== OUR VALUES ==================== -->
+        <section class="about-values-section py-5 bg-light" aria-label="Our values">
+            <div class="container">
+                <h2 class="section-title text-center mb-5">What We Stand For</h2>
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+                    <div class="col">
+                        <article class="feature-card card h-100 text-center border-0 shadow-sm">
+                            <div class="card-body">
+                                <i class="bi bi-patch-check-fill feature-icon" aria-hidden="true"></i>
+                                <h3 class="feature-title card-title h5 mt-3">Genuine Products</h3>
+                                <p class="feature-description card-text">
+                                    Every product is sourced directly from authorized brand distributors — no
+                                    imitations, ever.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col">
+                        <article class="feature-card card h-100 text-center border-0 shadow-sm">
+                            <div class="card-body">
+                                <i class="bi bi-hand-thumbs-up-fill feature-icon" aria-hidden="true"></i>
+                                <h3 class="feature-title card-title h5 mt-3">Honest Advice</h3>
+                                <p class="feature-description card-text">
+                                    We'd rather recommend the right product for your budget than the most
+                                    expensive one.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col">
+                        <article class="feature-card card h-100 text-center border-0 shadow-sm">
+                            <div class="card-body">
+                                <i class="bi bi-truck feature-icon" aria-hidden="true"></i>
+                                <h3 class="feature-title card-title h5 mt-3">Reliable Delivery</h3>
+                                <p class="feature-description card-text">
+                                    Fast, dependable home delivery across Gorakhpur — because your project
+                                    shouldn't wait.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col">
+                        <article class="feature-card card h-100 text-center border-0 shadow-sm">
+                            <div class="card-body">
+                                <i class="bi bi-people-fill feature-icon" aria-hidden="true"></i>
+                                <h3 class="feature-title card-title h5 mt-3">Community First</h3>
+                                <p class="feature-description card-text">
+                                    A local, family-run business that's proud to serve Gorakhpur's homes and
+                                    builders.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== BRAND SHOWCASE ==================== -->
+        <section class="brand-showcase-section py-5" aria-label="Brands we offer">
+            <div class="container">
+                <h2 class="section-title text-center mb-5">Brands We Trust</h2>
+                <div class="row row-cols-2 row-cols-md-4 g-4 align-items-center justify-content-center brand-logo-row">
+                    <div class="col text-center brand-logo-item">
+                        <img src="images/brands/asian-paints.png" alt="Asian Paints logo" class="img-fluid brand-logo-img">
+                    </div>
+                    <div class="col text-center brand-logo-item">
+                        <img src="images/brands/berger.png" alt="Berger Paints logo" class="img-fluid brand-logo-img">
+                    </div>
+                    <div class="col text-center brand-logo-item">
+                        <img src="images/brands/indigo.png" alt="Indigo Paints logo" class="img-fluid brand-logo-img">
+                    </div>
+                    <div class="col text-center brand-logo-item">
+                        <img src="images/brands/birla-white.png" alt="Birla White logo" class="img-fluid brand-logo-img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CTA BANNER ==================== -->
+        <section class="about-cta-section py-5 bg-light" aria-label="Get in touch">
+            <div class="container text-center">
+                <h2 class="section-title mb-3">Have a Question Before You Order?</h2>
+                <p class="section-subtitle mb-4">
+                    Call us, message us on WhatsApp, or visit the shop in Rustampur — we're happy to help you
+                    pick the right product.
+                </p>
+                <div class="d-flex flex-wrap justify-content-center gap-3">
+                    <a href="contact.html" class="btn btn-primary btn-lg">Contact Us</a>
+                    <a href="tel:+919919215455" class="btn btn-outline-dark btn-lg">Call the Shop</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="site-footer bg-dark text-light pt-5 pb-3" id="site-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6 footer-about-col">
+                    <h3 class="footer-heading h5">About Siddhi Traders</h3>
+                    <p class="footer-about-text">
+                        Siddhi Traders, owned by Chandrashekhar Gupta, is a trusted paint and hardware store
+                        in Gorakhpur offering genuine products, expert advice, and reliable home delivery
+                        for all your painting and construction needs.
+                    </p>
+                    <ul class="list-inline footer-social-list">
+                        <li class="list-inline-item">
+                            <a href="#" class="text-light" aria-label="Visit our Facebook page"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="#" class="text-light" aria-label="Visit our Instagram page"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="#" class="text-light" aria-label="Chat with us on WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6 footer-links-col">
+                    <h3 class="footer-heading h5">Quick Links</h3>
+                    <ul class="list-unstyled footer-links-list">
+                        <li><a href="index.html" class="text-light text-decoration-none">Home</a></li>
+                        <li><a href="products.html" class="text-light text-decoration-none">Products</a></li>
+                        <li><a href="about.html" class="text-light text-decoration-none">About</a></li>
+                        <li><a href="contact.html" class="text-light text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6 footer-categories-col">
+                    <h3 class="footer-heading h5">Categories</h3>
+                    <ul class="list-unstyled footer-categories-list">
+                        <li><a href="products.html?category=Interior%20Paint" class="text-light text-decoration-none">Interior Paint</a></li>
+                        <li><a href="products.html?category=Exterior%20Paint" class="text-light text-decoration-none">Exterior Paint</a></li>
+                        <li><a href="products.html?category=Primer" class="text-light text-decoration-none">Primer &amp; Putty</a></li>
+                        <li><a href="products.html?category=Waterproofing" class="text-light text-decoration-none">Waterproofing</a></li>
+                        <li><a href="products.html?category=Hardware" class="text-light text-decoration-none">Hardware</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6 footer-contact-col">
+                    <h3 class="footer-heading h5">Contact Details</h3>
+                    <ul class="list-unstyled footer-contact-list">
+                        <li class="mb-2">
+                            <i class="bi bi-geo-alt-fill me-2" aria-hidden="true"></i>
+                            Shivaji Nagar, Bagha Baba Road, Rustampur, Gorakhpur, Uttar Pradesh 273016
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-telephone-fill me-2" aria-hidden="true"></i>
+                            <a href="tel:+919919215455" class="text-light text-decoration-none">+91 9919215455</a>
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-envelope-fill me-2" aria-hidden="true"></i>
+                            <a href="mailto:suryanshg2680@gmail.com" class="text-light text-decoration-none">suryanshg2680@gmail.com</a>
+                        </li>
+                        <li>
+                            <i class="bi bi-clock-fill me-2" aria-hidden="true"></i>
+                            9:00 AM – 8:00 PM, Open Every Day
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="footer-divider mt-4">
+
+            <div class="row">
+                <div class="col-12 text-center footer-copyright-col">
+                    <p class="footer-copyright mb-0">&copy; 2026 Siddhi Traders. All Rights Reserved. | Owned by Chandrashekhar Gupta</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom Scripts -->
+    <script src="js/app.js"></script>
+    <script type="module" src="js/search.js"></script>
+    <script type="module" src="js/cart.js"></script>
+    <script type="module" src="js/settings-sync.js"></script>
+</body>
+</html>

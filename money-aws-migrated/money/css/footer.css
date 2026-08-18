@@ -1,0 +1,550 @@
+/* ==========================================================================
+   SIDDHI TRADERS — footer.css
+   Four-column footer, newsletter block, social icons, and footer-bottom bar.
+   Bootstrap 5 compatible. Mobile-first. Loaded after style.css / navbar.css,
+   so rules here take precedence for .site-footer and its children.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. LOCAL TOKENS
+   ========================================================================== */
+:root {
+  --footer-bg: #1F2937;
+  --footer-bg-darker: #171e29;
+  --footer-text: #E5E7EB;
+  --footer-text-muted: #9CA3AF;
+  --footer-border: rgba(229, 231, 235, 0.12);
+  --footer-blue: #0057B8;
+  --footer-orange: #FF8C00;
+}
+
+/* ==========================================================================
+   2. FOOTER BASE / CONTAINER
+   ========================================================================== */
+.site-footer {
+  background-color: var(--footer-bg) !important;
+  color: var(--footer-text);
+  font-size: 0.92rem;
+}
+
+.site-footer a {
+  color: var(--footer-text-muted);
+  text-decoration: none;
+}
+
+.site-footer p,
+.site-footer li,
+.site-footer address {
+  color: var(--footer-text-muted);
+}
+
+.site-footer .footer-heading {
+  color: var(--color-white, #fff);
+  font-weight: var(--fw-semibold, 600);
+  font-size: 1.05rem;
+  margin-bottom: var(--space-lg, 1.5rem);
+  position: relative;
+  padding-bottom: var(--space-sm, 0.75rem);
+}
+
+/* Small accent underline beneath each column heading */
+.site-footer .footer-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 36px;
+  height: 3px;
+  background-color: var(--footer-orange);
+  border-radius: var(--radius-pill, 50px);
+}
+
+/* ==========================================================================
+   3. COLUMN 1 — COMPANY INFO
+   ========================================================================== */
+.footer-about-col .footer-logo-img {
+  height: 46px;
+  width: auto;
+  margin-bottom: var(--space-md, 1rem);
+}
+
+.footer-about-col .footer-company-name {
+  color: var(--color-white, #fff);
+  font-weight: var(--fw-bold, 700);
+  font-size: 1.15rem;
+  margin-bottom: var(--space-2xs, 0.25rem);
+}
+
+.footer-about-col .footer-tagline {
+  color: var(--footer-orange);
+  font-size: 0.8rem;
+  font-weight: var(--fw-medium, 500);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-md, 1rem);
+}
+
+.footer-about-text {
+  color: var(--footer-text-muted);
+  line-height: 1.7;
+  font-size: 0.9rem;
+  margin-bottom: var(--space-lg, 1.5rem);
+}
+
+/* ==========================================================================
+   4. LISTS (shared across Quick Links / Categories columns)
+   ========================================================================== */
+.footer-links-list,
+.footer-categories-list,
+.footer-contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links-list li,
+.footer-categories-list li {
+  margin-bottom: var(--space-sm, 0.75rem);
+}
+
+.footer-links-list a,
+.footer-categories-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs, 0.5rem);
+  color: var(--footer-text-muted);
+  font-size: 0.9rem;
+  padding: 0.15rem 0;
+  transition: color var(--transition-fast, 150ms ease), transform var(--transition-fast, 150ms ease), padding-left var(--transition-fast, 150ms ease);
+}
+
+/* Directional arrow icon before each link, revealed on hover */
+.footer-links-list a::before,
+.footer-categories-list a::before {
+  content: "\f285"; /* bootstrap-icons chevron-right glyph fallback */
+  font-family: "bootstrap-icons", sans-serif;
+  font-size: 0.7rem;
+  color: var(--footer-orange);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity var(--transition-fast, 150ms ease), transform var(--transition-fast, 150ms ease);
+}
+
+.footer-links-list a:hover,
+.footer-categories-list a:hover,
+.footer-links-list a:focus-visible,
+.footer-categories-list a:focus-visible {
+  color: var(--color-white, #fff);
+  padding-left: var(--space-2xs, 0.25rem);
+}
+
+.footer-links-list a:hover::before,
+.footer-categories-list a:hover::before,
+.footer-links-list a:focus-visible::before,
+.footer-categories-list a:focus-visible::before {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ==========================================================================
+   5. COLUMN 4 — CONTACT INFO
+   ========================================================================== */
+.footer-contact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm, 0.75rem);
+  margin-bottom: var(--space-md, 1rem);
+  color: var(--footer-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.footer-contact-list i {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.06);
+  color: var(--footer-orange);
+  font-size: 0.9rem;
+  margin-top: 0.1rem;
+}
+
+.footer-contact-list a {
+  color: var(--footer-text-muted);
+  transition: color var(--transition-fast, 150ms ease);
+}
+
+.footer-contact-list a:hover,
+.footer-contact-list a:focus-visible {
+  color: var(--color-white, #fff);
+}
+
+/* ==========================================================================
+   6. NEWSLETTER SECTION (reusable block)
+   ========================================================================== */
+.footer-newsletter {
+  background-color: var(--footer-bg-darker);
+  border-radius: var(--radius-md, 12px);
+  padding: var(--space-xl, 2rem);
+  margin-bottom: var(--space-2xl, 3rem);
+}
+
+.footer-newsletter-heading {
+  color: var(--color-white, #fff);
+  font-weight: var(--fw-semibold, 600);
+  font-size: 1.15rem;
+  margin-bottom: var(--space-2xs, 0.25rem);
+}
+
+.footer-newsletter-subtext {
+  color: var(--footer-text-muted);
+  font-size: 0.88rem;
+  margin-bottom: var(--space-lg, 1.5rem);
+}
+
+.footer-newsletter-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm, 0.75rem);
+}
+
+.footer-newsletter-input {
+  flex: 1 1 220px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--footer-border);
+  border-radius: var(--radius-pill, 50px);
+  color: var(--color-white, #fff);
+  font-size: 0.9rem;
+  padding: 0.7rem 1.25rem;
+  transition: border-color var(--transition-fast, 150ms ease), background-color var(--transition-fast, 150ms ease);
+}
+
+.footer-newsletter-input::placeholder {
+  color: var(--footer-text-muted);
+}
+
+.footer-newsletter-input:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.footer-newsletter-input:focus-visible,
+.footer-newsletter-input:focus {
+  outline: none;
+  border-color: var(--footer-orange);
+  background-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.25);
+}
+
+.footer-newsletter-btn {
+  flex: 0 0 auto;
+  background-color: var(--footer-orange);
+  border: 1px solid var(--footer-orange);
+  color: var(--color-white, #fff);
+  font-weight: var(--fw-medium, 500);
+  font-size: 0.9rem;
+  padding: 0.7rem 1.75rem;
+  border-radius: var(--radius-pill, 50px);
+  white-space: nowrap;
+  transition: background-color var(--transition-base, 250ms ease),
+              box-shadow var(--transition-base, 250ms ease),
+              transform var(--transition-fast, 150ms ease);
+}
+
+.footer-newsletter-btn:hover,
+.footer-newsletter-btn:focus-visible {
+  background-color: #cc7000;
+  border-color: #cc7000;
+  box-shadow: 0 10px 24px rgba(255, 140, 0, 0.28);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   7. SOCIAL ICONS
+   ========================================================================== */
+.footer-social-list {
+  display: flex;
+  gap: var(--space-sm, 0.75rem);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-social-list a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--color-white, #fff);
+  font-size: 1rem;
+  transition: background-color var(--transition-base, 250ms ease),
+              transform var(--transition-base, 250ms ease),
+              box-shadow var(--transition-base, 250ms ease);
+}
+
+.footer-social-list a:hover,
+.footer-social-list a:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md, 0 8px 24px rgba(0, 0, 0, 0.08));
+}
+
+/* Brand-colored hover accents */
+.footer-social-list a[aria-label*="Facebook" i]:hover,
+.footer-social-list a[aria-label*="Facebook" i]:focus-visible {
+  background-color: #1877f2;
+}
+
+.footer-social-list a[aria-label*="Instagram" i]:hover,
+.footer-social-list a[aria-label*="Instagram" i]:focus-visible {
+  background: radial-gradient(circle at 30% 110%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+}
+
+.footer-social-list a[aria-label*="WhatsApp" i]:hover,
+.footer-social-list a[aria-label*="WhatsApp" i]:focus-visible {
+  background-color: #25d366;
+}
+
+.footer-social-list a[aria-label*="YouTube" i]:hover,
+.footer-social-list a[aria-label*="YouTube" i]:focus-visible {
+  background-color: #ff0000;
+}
+
+/* ==========================================================================
+   8. DIVIDERS
+   ========================================================================== */
+.footer-divider {
+  border: none;
+  border-top: 1px solid var(--footer-border);
+  margin: var(--space-2xl, 3rem) 0 var(--space-lg, 1.5rem);
+  opacity: 1;
+}
+
+.footer-col-divider {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  /* Optional vertical divider between columns on wide screens */
+  .footer-col-divider {
+    display: block;
+    width: 1px;
+    background-color: var(--footer-border);
+    align-self: stretch;
+  }
+}
+
+/* ==========================================================================
+   9. FOOTER BOTTOM BAR
+   ========================================================================== */
+.footer-bottom {
+  border-top: 1px solid var(--footer-border);
+  padding-top: var(--space-lg, 1.5rem);
+  padding-bottom: var(--space-md, 1rem);
+}
+
+.footer-copyright {
+  color: var(--footer-text-muted);
+  font-size: 0.82rem;
+  margin-bottom: 0;
+}
+
+.footer-copyright strong,
+.footer-copyright .footer-owner {
+  color: var(--footer-text);
+  font-weight: var(--fw-medium, 500);
+}
+
+.footer-credit {
+  color: var(--footer-text-muted);
+  font-size: 0.8rem;
+}
+
+.footer-credit a {
+  color: var(--footer-text-muted);
+  font-weight: var(--fw-medium, 500);
+  transition: color var(--transition-fast, 150ms ease);
+}
+
+.footer-credit a:hover,
+.footer-credit a:focus-visible {
+  color: var(--footer-orange);
+}
+
+.footer-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md, 1rem);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.footer-legal-links a {
+  color: var(--footer-text-muted);
+  position: relative;
+  transition: color var(--transition-fast, 150ms ease);
+}
+
+.footer-legal-links a:hover,
+.footer-legal-links a:focus-visible {
+  color: var(--color-white, #fff);
+}
+
+.footer-legal-links li:not(:last-child)::after {
+  content: "|";
+  margin-left: var(--space-md, 1rem);
+  color: var(--footer-border);
+}
+
+/* ==========================================================================
+   10. BACK TO TOP BUTTON (appearance only — JS handles show/hide + scroll)
+   ========================================================================== */
+.back-to-top-btn {
+  position: fixed;
+  right: var(--space-lg, 1.5rem);
+  bottom: var(--space-lg, 1.5rem);
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--footer-blue);
+  color: var(--color-white, #fff);
+  border: none;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  box-shadow: var(--shadow-lg, 0 16px 40px rgba(0, 0, 0, 0.12));
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity var(--transition-base, 250ms ease),
+              transform var(--transition-base, 250ms ease),
+              background-color var(--transition-base, 250ms ease),
+              visibility var(--transition-base, 250ms ease);
+  z-index: 1040;
+}
+
+/* JS toggles this class once the user scrolls past a threshold */
+.back-to-top-btn.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top-btn:hover,
+.back-to-top-btn:focus-visible {
+  background-color: var(--footer-orange);
+  transform: translateY(-4px);
+}
+
+/* ==========================================================================
+   11. ACCESSIBILITY
+   ========================================================================== */
+.site-footer a:focus-visible,
+.footer-newsletter-input:focus-visible,
+.footer-newsletter-btn:focus-visible,
+.back-to-top-btn:focus-visible {
+  outline: 3px solid var(--footer-orange);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm, 6px);
+}
+
+.footer-social-list a:focus-visible {
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-links-list a,
+  .footer-categories-list a,
+  .footer-social-list a,
+  .footer-newsletter-btn,
+  .back-to-top-btn {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   12. RESPONSIVE LAYOUT
+   ========================================================================== */
+
+/* -- Mobile (default, <576px): columns stack full-width -- */
+.site-footer .footer-heading {
+  margin-top: var(--space-lg, 1.5rem);
+}
+
+.site-footer .footer-about-col .footer-heading {
+  margin-top: 0;
+}
+
+.footer-newsletter {
+  padding: var(--space-lg, 1.5rem);
+  text-align: center;
+}
+
+.footer-newsletter-form {
+  justify-content: center;
+}
+
+.footer-bottom .row {
+  text-align: center;
+  gap: var(--space-md, 1rem) 0;
+}
+
+.footer-legal-links {
+  justify-content: center;
+}
+
+/* -- Small tablets (>=576px) -- */
+@media (min-width: 576px) {
+  .footer-newsletter-form {
+    flex-wrap: nowrap;
+  }
+}
+
+/* -- Tablets (>=768px) -- */
+@media (min-width: 768px) {
+  .site-footer .footer-heading {
+    margin-top: 0;
+  }
+}
+
+/* -- Desktop (>=992px) -- */
+@media (min-width: 992px) {
+  .footer-newsletter {
+    text-align: left;
+  }
+
+  .footer-newsletter-form {
+    justify-content: flex-start;
+  }
+
+  .footer-bottom .row {
+    text-align: left;
+  }
+
+  .footer-bottom .footer-legal-col {
+    text-align: right;
+  }
+
+  .footer-legal-links {
+    justify-content: flex-end;
+  }
+}
+
+/* -- Large desktop (>=1200px) -- */
+@media (min-width: 1200px) {
+  .site-footer {
+    font-size: 0.95rem;
+  }
+
+  .footer-newsletter {
+    padding: var(--space-2xl, 3rem);
+  }
+}

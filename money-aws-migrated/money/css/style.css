@@ -1,0 +1,847 @@
+/* ==========================================================================
+   SIDDHI TRADERS — style.css
+   Core stylesheet: tokens, reset, typography, layout utilities,
+   buttons, cards, and shared component styles.
+   Bootstrap 5 compatible. Mobile-first. No keyframes here (see animations.css).
+   ========================================================================== */
+
+/* ==========================================================================
+   1. CSS CUSTOM PROPERTIES (DESIGN TOKENS)
+   ========================================================================== */
+:root {
+  /* -- Brand colors -- */
+  --color-primary: #0057B8;
+  --color-primary-dark: #00408a;
+  --color-primary-light: #3378cc;
+  --color-accent: #FF8C00;
+  --color-accent-dark: #cc7000;
+  --color-accent-light: #ffa733;
+
+  /* -- Neutrals -- */
+  --color-white: #FFFFFF;
+  --color-bg-light: #F5F7FA;
+  --color-text: #222222;
+  --color-text-muted: #5f6b7a;
+  --color-border: #e2e6ec;
+
+  /* -- Feedback colors -- */
+  --color-success: #28A745;
+  --color-warning: #FFC107;
+  --color-danger: #DC3545;
+
+  /* -- Typography -- */
+  --font-base: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  /* -- Spacing scale -- */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4.5rem;
+
+  /* -- Radius -- */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 50px;
+  --radius-circle: 50%;
+
+  /* -- Shadows -- */
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.12);
+  --shadow-primary: 0 10px 24px rgba(0, 87, 184, 0.25);
+  --shadow-accent: 0 10px 24px rgba(255, 140, 0, 0.28);
+
+  /* -- Transitions -- */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+
+  /* -- Layout -- */
+  --container-max: 1320px;
+  --section-padding-y: var(--space-3xl);
+}
+
+/* ==========================================================================
+   2. GLOBAL RESET
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-base);
+  font-weight: var(--fw-regular);
+  color: var(--color-text);
+  background-color: var(--color-white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   3. TYPOGRAPHY
+   ========================================================================== */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-base);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+  line-height: 1.25;
+  margin-bottom: var(--space-md);
+}
+
+h1 { font-size: clamp(2rem, 1.5rem + 2.2vw, 3.25rem); font-weight: var(--fw-extrabold); }
+h2 { font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.5rem); font-weight: var(--fw-bold); }
+h3 { font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem); }
+h4 { font-size: 1.25rem; }
+h5 { font-size: 1.1rem; }
+h6 { font-size: 1rem; font-weight: var(--fw-semibold); }
+
+p {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-md);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--color-accent);
+}
+
+ul li,
+ol li {
+  color: var(--color-text-muted);
+}
+
+label {
+  display: inline-block;
+  font-weight: var(--fw-medium);
+  color: var(--color-text);
+  margin-bottom: var(--space-2xs);
+}
+
+small,
+.text-small {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/* Section title used across the page */
+.section-title {
+  position: relative;
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+}
+
+.section-subtitle {
+  color: var(--color-text-muted);
+  font-weight: var(--fw-regular);
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ==========================================================================
+   4. ACCESSIBILITY — FOCUS STYLES
+   ========================================================================== */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Skip-to-content style link support (if added in HTML) */
+.skip-link {
+  position: absolute;
+  top: -48px;
+  left: 0;
+  background: var(--color-primary);
+  color: var(--color-white);
+  padding: var(--space-sm) var(--space-md);
+  z-index: 2000;
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* ==========================================================================
+   5. LAYOUT UTILITIES
+   ========================================================================== */
+.container-custom {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-md);
+  padding-right: var(--space-md);
+}
+
+/* Section padding utilities */
+.section-py {
+  padding-top: var(--section-padding-y);
+  padding-bottom: var(--section-padding-y);
+}
+
+.section-py-sm {
+  padding-top: var(--space-2xl);
+  padding-bottom: var(--space-2xl);
+}
+
+.bg-surface {
+  background-color: var(--color-bg-light);
+}
+
+/* Flex utilities */
+.d-flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.d-flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.d-flex-wrap-gap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+/* Gap utilities (supplement Bootstrap's g-*) */
+.gap-xs { gap: var(--space-xs) !important; }
+.gap-sm { gap: var(--space-sm) !important; }
+.gap-md { gap: var(--space-md) !important; }
+.gap-lg { gap: var(--space-lg) !important; }
+.gap-xl { gap: var(--space-xl) !important; }
+
+/* Text alignment helpers */
+.text-brand-primary { color: var(--color-primary) !important; }
+.text-brand-accent { color: var(--color-accent) !important; }
+.text-muted-custom { color: var(--color-text-muted) !important; }
+
+/* Rounded corner helpers */
+.rounded-sm-custom { border-radius: var(--radius-sm) !important; }
+.rounded-md-custom { border-radius: var(--radius-md) !important; }
+.rounded-lg-custom { border-radius: var(--radius-lg) !important; }
+.rounded-pill-custom { border-radius: var(--radius-pill) !important; }
+
+/* Shadow helpers */
+.shadow-sm-custom { box-shadow: var(--shadow-sm) !important; }
+.shadow-md-custom { box-shadow: var(--shadow-md) !important; }
+.shadow-lg-custom { box-shadow: var(--shadow-lg) !important; }
+
+/* ==========================================================================
+   6. BUTTONS
+   ========================================================================== */
+.btn {
+  font-family: var(--font-base);
+  font-weight: var(--fw-medium);
+  font-size: 0.95rem;
+  padding: 0.7rem 1.6rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  transition: background-color var(--transition-base),
+              color var(--transition-base),
+              border-color var(--transition-base),
+              box-shadow var(--transition-base),
+              transform var(--transition-fast);
+  letter-spacing: 0.01em;
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn:disabled,
+.btn.disabled {
+  opacity: 0.55;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+/* Primary button — blue */
+.btn-primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  color: var(--color-white);
+  box-shadow: var(--shadow-primary);
+  transform: translateY(-2px);
+}
+
+/* Secondary button — orange */
+.btn-secondary {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-white);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  background-color: var(--color-accent-dark);
+  border-color: var(--color-accent-dark);
+  color: var(--color-white);
+  box-shadow: var(--shadow-accent);
+  transform: translateY(-2px);
+}
+
+/* Outline button */
+.btn-outline-dark {
+  background-color: transparent;
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+
+.btn-outline-dark:hover,
+.btn-outline-dark:focus-visible {
+  background-color: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-white);
+  transform: translateY(-2px);
+}
+
+.btn-outline-primary {
+  background-color: transparent;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus-visible {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+  transform: translateY(-2px);
+}
+
+.btn-lg {
+  padding: 0.9rem 2.1rem;
+  font-size: 1.05rem;
+}
+
+.btn-sm {
+  padding: 0.45rem 1.1rem;
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   7. CARDS (base, reusable)
+   ========================================================================== */
+.card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+.card-body {
+  padding: var(--space-lg);
+}
+
+.card-title {
+  color: var(--color-text);
+  margin-bottom: var(--space-xs);
+}
+
+.card-text {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   8. IMAGES
+   ========================================================================== */
+.img-fluid,
+.card-img-top {
+  max-width: 100%;
+  height: auto;
+}
+
+.img-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.img-contain {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.card-img-top {
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: var(--color-bg-light);
+}
+
+.img-rounded-sm { border-radius: var(--radius-sm); }
+.img-rounded-md { border-radius: var(--radius-md); }
+.img-rounded-lg { border-radius: var(--radius-lg); }
+.img-rounded-circle { border-radius: var(--radius-circle); }
+
+/* ==========================================================================
+   9. HERO SECTION
+   ========================================================================== */
+.hero-section {
+  background-color: var(--color-bg-light);
+  padding: var(--space-3xl) 0;
+  overflow: hidden;
+}
+
+.hero-content-col {
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-xl);
+}
+
+.hero-heading {
+  color: var(--color-text);
+  margin-bottom: var(--space-lg);
+}
+
+.hero-heading::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 4px;
+  margin-top: var(--space-md);
+  background-color: var(--color-accent);
+  border-radius: var(--radius-pill);
+}
+
+.hero-description {
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+  max-width: 520px;
+  margin-bottom: var(--space-xl);
+}
+
+.hero-buttons {
+  margin-top: var(--space-lg);
+}
+
+.hero-image-col {
+  position: relative;
+}
+
+.hero-banner-img {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  object-fit: cover;
+  aspect-ratio: 4 / 3;
+}
+
+/* ==========================================================================
+   10. BRAND SHOWCASE
+   ========================================================================== */
+.brand-showcase-section {
+  background-color: var(--color-white);
+}
+
+.brand-logo-item {
+  padding: var(--space-md);
+}
+
+.brand-logo-row img {
+  transition: transform 0.3s ease; /* smooth animation */
+  display: block;                 /* prevents inline spacing issues */
+  max-width: 100%;                /* keeps logos responsive */
+  height: auto;                   /* maintains aspect ratio */
+}
+
+.brand-logo-row img:hover {
+  transform: scale(1.15);         /* enlarges by 15% on hover */
+}
+
+/* ==========================================================================
+   11. PRODUCT CATEGORIES
+   ========================================================================== */
+.category-card {
+  text-align: center;
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.category-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary-light);
+}
+
+.category-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+  border-radius: var(--radius-circle);
+  background-color: rgba(45, 211, 30, 0.08);
+  color: var(--color-primary);
+  font-size: 1.6rem;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.category-card:hover .category-icon {
+  background-color: var(--color-accent);
+  color: var(--color-white);
+}
+
+.category-name {
+  color: var(--color-text);
+  font-weight: var(--fw-medium);
+}
+
+/* ==========================================================================
+   12. FEATURED / PRODUCT CARDS
+   ========================================================================== */
+.product-card {
+  position: relative;
+  border-radius: var(--radius-md);
+}
+
+.product-card .card-img-top {
+  background-color: var(--color-bg-light);
+}
+
+.product-card img:hover {
+  transform: scale(1.15);         /* enlarges by 15% on hover */
+}
+
+.product-brand {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-primary);
+  font-weight: var(--fw-semibold);
+}
+
+.product-name {
+  color: var(--color-text);
+  font-weight: var(--fw-medium);
+  min-height: 2.6em;
+}
+
+.product-rating {
+  color: var(--color-warning);
+  font-size: 0.85rem;
+}
+
+.product-rating .rating-value {
+  color: var(--color-text-muted);
+  font-weight: var(--fw-medium);
+}
+
+.product-price {
+  color: var(--color-primary);
+  font-size: 1.15rem;
+}
+
+.product-price-old {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+  font-size: 0.9rem;
+  font-weight: var(--fw-regular);
+  margin-left: var(--space-xs);
+}
+
+.product-discount-badge {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  background-color: var(--color-danger);
+  color: var(--color-white);
+  font-size: 0.75rem;
+  font-weight: var(--fw-semibold);
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-pill);
+  z-index: 2;
+}
+
+.add-to-cart-btn {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+  font-weight: var(--fw-medium);
+  border-radius: var(--radius-pill);
+  transition: background-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-fast);
+}
+
+.add-to-cart-btn:hover,
+.add-to-cart-btn:focus-visible {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-accent);
+}
+
+/* ==========================================================================
+   13. FEATURE CARDS ("WHY CHOOSE US")
+   ========================================================================== */
+.feature-card {
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-circle);
+  background-color: rgba(255, 140, 0, 0.1);
+  color: var(--color-accent);
+  font-size: 1.9rem;
+}
+
+.feature-title {
+  color: var(--color-text);
+}
+
+.feature-description {
+  font-size: 0.92rem;
+}
+
+/* ==========================================================================
+   14. TESTIMONIALS
+   ========================================================================== */
+.testimonial-card {
+  border-radius: var(--radius-md);
+  position: relative;
+}
+
+.testimonial-card::before {
+  content: "\201C";
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-lg);
+  font-family: Georgia, serif;
+  font-size: 3.5rem;
+  line-height: 1;
+  color: rgba(0, 87, 184, 0.12);
+  pointer-events: none;
+}
+
+.testimonial-rating {
+  color: var(--color-warning);
+  font-size: 0.9rem;
+}
+
+.testimonial-text {
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+.testimonial-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-circle);
+  background-color: var(--color-bg-light);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--fw-semibold);
+  margin-right: var(--space-sm);
+}
+
+.testimonial-author {
+  color: var(--color-text);
+  font-weight: var(--fw-semibold);
+  font-style: normal;
+}
+
+/* ==========================================================================
+   15. CONTACT SECTION
+   ========================================================================== */
+.contact-info-card,
+.contact-hours-card {
+  border-radius: var(--radius-md);
+}
+
+.contact-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-circle);
+  background-color: rgba(0, 87, 184, 0.08);
+  color: var(--color-primary);
+  font-size: 1.4rem;
+}
+
+.contact-info-title {
+  color: var(--color-text);
+}
+
+.contact-info-text {
+  color: var(--color-text-muted);
+  font-style: normal;
+}
+
+.map-embed-wrapper {
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.map-embed-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ==========================================================================
+   16. FOOTER (base — full layout refined in footer.css)
+   ========================================================================== */
+.site-footer {
+  background-color: #14181f;
+}
+
+.site-footer .footer-heading {
+  color: var(--color-white);
+  font-weight: var(--fw-semibold);
+  margin-bottom: var(--space-md);
+}
+
+.site-footer a {
+  color: #c7cdd6;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--color-accent);
+}
+
+.site-footer .footer-divider {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.site-footer .footer-copyright {
+  color: #9aa3b0;
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   17. TOP CONTACT BAR
+   ========================================================================== */
+.top-contact-bar {
+  font-size: 0.85rem;
+  background-color: #14181f !important;
+}
+
+.top-contact-bar a {
+  color: var(--color-white);
+}
+
+.top-contact-bar a:hover,
+.top-contact-bar a:focus-visible {
+  color: var(--color-accent);
+}
+/* ==========================================================================
+   18. PRODUCT DETAIL PAGE (product.html)
+   ========================================================================== */
+.product-detail-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background-color: var(--color-bg-light);
+  padding: var(--space-lg);
+}
+
+.product-detail-description {
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+.product-qty-selector {
+  max-width: 160px;
+}
+
+.product-qty-input {
+  -moz-appearance: textfield;
+}
+
+.stock-badge {
+  font-size: 0.9rem;
+  font-weight: var(--fw-medium);
+}
+
+.stock-badge-in {
+  color: var(--color-success);
+}
+
+.stock-badge-out {
+  color: var(--color-danger);
+}

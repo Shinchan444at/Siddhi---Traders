@@ -1,0 +1,12 @@
+/**
+ * S3 upload API. Browser compression is retained for speed; credentials stay server-side.
+ */
+const DEFAULTS=Object.freeze({maxWidth:1200,maxHeight:1200,quality:.8,mimeType:'image/jpeg'});
+export function compressImage(file,options={}){const {maxWidth,maxHeight,quality,mimeType}={...DEFAULTS,...options};return new Promise((resolve,reject)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{URL.revokeObjectURL(url);let{width,height}=img;if(width>maxWidth||height>maxHeight){const s=Math.min(maxWidth/width,maxHeight/height);width=Math.round(width*s);height=Math.round(height*s);}const c=document.createElement('canvas');c.width=width;c.height=height;c.getContext('2d').drawImage(img,0,0,width,height);c.toBlob(b=>b?resolve(b):reject(new Error('Image compression failed')),mimeType,quality);};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Could not read the selected image file'));};img.src=url;});}
+export async function uploadImage(file,folder,entityId,onProgress){const blob=await compressImage(file);const form=new FormData();form.append('file',blob,`${entityId}-${Date.now()}.jpg`);form.append('folder',folder);form.append('entityId',entityId);const token=localStorage.getItem('siddhi_access_token');const xhr=new XMLHttpRequest();return new Promise((resolve,reject)=>{xhr.open('POST','/api/uploads/image');xhr.setRequestHeader('Authorization',`Bearer ${token}`);xhr.upload.onprogress=e=>{if(e.lengthComputable&&onProgress)onProgress(Math.round(e.loaded/e.total*100));};xhr.onload=()=>{try{const d=JSON.parse(xhr.responseText||'{}');if(xhr.status>=200&&xhr.status<300)resolve(d);else reject(new Error(d.message||'Upload failed'));}catch(e){reject(e);}};xhr.onerror=()=>reject(new Error('Network error during upload'));xhr.send(form);});}
+export function uploadProductImage(f,id,p){return uploadImage(f,'product-images',id,p);}
+export function uploadCategoryIcon(f,id,p){return uploadImage(f,'category-icons',id,p);}
+export function uploadBrandLogo(f,id,p){return uploadImage(f,'brand-logos',id,p);}
+export function uploadStoreLogo(f,p){return uploadImage(f,'store-assets','logo',p);}
+export async function deleteProductImageByPath(path){if(!path)return;await fetch('/api/uploads',{method:'DELETE',headers:{'Content-Type':'application/json','Authorization':`Bearer ${localStorage.getItem('siddhi_access_token')}`},body:JSON.stringify({path})}).catch(()=>{});}
+export async function deleteProductImage(url){return deleteProductImageByPath(url);}

@@ -1,0 +1,220 @@
+================================================================================
+SIDDHI TRADERS — PROJECT STRUCTURE
+================================================================================
+Generated from the actual project state. Tags reflect status relative to the
+original single-page project this build started from (index.html + css/ +
+js/app.js + images/logo*.svg only — everything else was added during this
+engagement).
+
+Legend:
+  [NEW]         File did not exist in the original project; created here.
+  [MODIFIED]    File existed originally and was changed here.
+  [SHARED]      Imported by both the customer site and the admin dashboard.
+  [COMPONENT]   Reusable, presentation-focused UI building block (admin only).
+  [REPOSITORY]  Collection-specific data-access module (no direct AWS
+                SDK calls — routes through a service).
+  [SERVICE]     The only layer that imports the AWS SDK directly.
+  (no tag)      Unmodified original file.
+================================================================================
+
+Siddhi-Traders/
+│
+├── index.html [MODIFIED]              Homepage — space-theme bg, Firestore-backed
+├── products.html [NEW]                Full catalog: search + filters + grid
+├── product.html [NEW]                 Single product detail page
+├── cart.html [NEW]                    Shopping cart page
+├── checkout.html [NEW]                Checkout — WhatsApp order placement
+├── about.html                         Store/about page — predates this
+│                                        engagement; now documented. Loads
+│                                        app.js, search.js, cart.js,
+│                                        settings-sync.js (all fixed to load
+│                                        correctly — see CHANGELOG.txt).
+├── contact.html                       Contact page — predates this
+│                                        engagement; now documented. Loads
+│                                        the same as about.html plus js/ui.js
+│                                        (contact-form handling, classic
+│                                        script, no imports).
+│
+├── css/
+│   ├── style.css                      Base tokens, layout, components
+│   ├── navbar.css                     Header / navigation
+│   ├── footer.css                     Footer
+│   ├── responsive.css                 Breakpoint overrides
+│   ├── animations.css [MODIFIED]      + quick-search overlay styles
+│   └── space-theme.css [NEW]          Cosmic bg, stars/planets, vivid tokens
+│
+├── images/
+│   ├── logo.png                       Primary site logo (all pages,
+│   │                                   customer + admin, referenced as
+│   │                                   images/logo.png / ../images/logo.png)
+│   ├── brands/
+│   │   ├── asian-paints.png
+│   │   ├── berger.png
+│   │   ├── birla-white.png
+│   │   └── indigo.png                 Static brand-strip logos (index.html,
+│   │                                   about.html "Our Brands" sections)
+│   ├── about/
+│   │   └── store-front.jpg            Storefront photo (about.html)
+│   └── f.jpg, g.jpg, h.jpg            Present on disk, not referenced by
+│                                        any current HTML/CSS/JS — orphaned;
+│                                        kept as-is pending a decision on
+│                                        whether they're still needed.
+│   Note: product/category/brand images added via the admin dashboard live
+│   in AWS Storage, not this folder — see FIRESTORE_SCHEMA.txt
+│   "Storage Paths". The files above are static assets referenced directly
+│   by page markup, not admin-managed content.
+│
+├── js/
+│   ├── app.js                         Global bootstrap: navbar, reveal, back-to-top
+│   ├── space-bg.js [NEW]              Animated star field + drifting planets
+│   ├── AWS-config.js [NEW][SHARED]
+│   │       Initializes the AWS app once; exports auth/db/storage +
+│   │       COLLECTIONS. Imported by every repository, admin and customer.
+│   ├── firestore-service.js [NEW][SHARED][SERVICE]
+│   │       Customer-side Firestore SDK wrapper (read-only). The ONLY
+│   │       customer-site file that imports the AWS SDK.
+│   ├── settings-sync.js [NEW]         Syncs phone/email/hours/social links
+│   │                                   into existing footer markup from Settings
+│   ├── products.js [NEW]              ProductManager — renders opt-in
+│   │                                   `data-product-source` sections (homepage)
+│   ├── search.js [NEW]                SearchManager — full search/filter UI +
+│   │                                   navbar quick-search overlay
+│   ├── cart.js [NEW]                  CartManager — localStorage cart,
+│   │                                   Add to Cart delegation, badge sync
+│   ├── product-detail.js [NEW]        product.html page logic — published-only
+│   │                                   visibility, related products, quantity
+│   ├── checkout.js [NEW]              checkout.html page logic — order summary,
+│   │                                   WhatsApp deep link, delivery charge
+│   ├── ui.js                          contact.html-specific form handling.
+│   │                                   Classic script (no imports), loaded
+│   │                                   only on contact.html. Was previously
+│   │                                   undocumented.
+│   │
+│   └── repositories/ [NEW]            Customer-side data access — the ONLY
+│       │                               layer that calls firestore-service.js
+│       ├── products-repository.js [REPOSITORY]
+│       │       Published-only products; shared in-memory cache + single
+│       │       multiplexed realtime listener across the whole page.
+│       ├── categories-repository.js [REPOSITORY]
+│       │       Active categories, one-time cached read.
+│       ├── brands-repository.js [REPOSITORY]
+│       │       Active brands, one-time cached read.
+│       └── settings-repository.js [REPOSITORY]
+│               settings/store document, one-time cached read with safe
+│               hardcoded fallback defaults.
+│
+├── (not yet created — see PROJECT_GUIDE.txt "Deployment Steps")
+│   └── AWS/
+│       ├── firestore.rules            Recommended next step — not yet written
+│       └── AWS.json              Recommended next step — not yet written
+│
+├── (removed during this project)
+│   └── data/products.json             DELETED — catalog now lives in Firestore
+│                                        entirely. See CHANGELOG.txt.
+│
+└── admin/ [NEW]                       Completely separate admin application
+    │
+    ├── login.html [NEW]               Email/password sign-in (only public
+    │                                   page in admin/)
+    ├── index.html [NEW]               SPA shell — sidebar + topbar + #app-view
+    │                                   mount point. Every other admin page
+    │                                   routes through this one file.
+    │
+    ├── css/
+    │   └── admin-theme.css [NEW]      Dark glassmorphism theme, shared by
+    │                                   every admin view and login.html
+    │
+    └── js/
+        ├── app.js [NEW]               SPA bootstrap: auth check -> mount
+        │                               shell -> start router
+        ├── router.js [NEW]            Minimal hash router (#/dashboard,
+        │                               #/products, #/categories, #/brands,
+        │                               #/settings)
+        ├── auth.js [NEW]              login.html's sign-in logic
+        ├── constants.js [NEW][SHARED] Routes, nav items, storage paths,
+        │                               activity types, product status,
+        │                               stock thresholds, bulk actions —
+        │                               single source of truth app-wide
+        │
+        ├── services/ [NEW]            The ONLY files that import the
+        │   │                          AWS SDK, admin side
+        │   ├── firestore-service.js [SERVICE]
+        │   │       Generic Firestore CRUD + realtime subscribe + batch
+        │   │       update + single-document helpers.
+        │   ├── storage-service.js [SERVICE]
+        │   │       Image compression (canvas) + Storage upload w/ progress
+        │   │       + delete. Generic uploadImage() wrapped by per-entity
+        │   │       uploadProductImage/uploadCategoryIcon/uploadBrandLogo/
+        │   │       uploadStoreLogo.
+        │   └── auth-service.js [SERVICE]
+        │           Thin wrapper exposing the signed-in admin's email.
+        │
+        ├── repositories/ [NEW]        Collection-specific data access —
+        │   │                          feature modules never call
+        │   │                          firestore-service.js directly
+        │   ├── products-repository.js [REPOSITORY]
+        │   │       Full CRUD, soft delete, SKU uniqueness check, bulk
+        │   │       update/delete (Firestore batch writes).
+        │   ├── categories-repository.js [REPOSITORY]   Full CRUD, soft delete
+        │   ├── brands-repository.js [REPOSITORY]       Full CRUD, soft delete
+        │   ├── settings-repository.js [REPOSITORY]     Single-doc read/save
+        │   ├── activity-repository.js [REPOSITORY]
+        │   │       logActivity() + subscribeToRecentActivity(). Originally
+        │   │       named services/activity-service.js — relocated here
+        │   │       (see CHANGELOG.txt).
+        │   └── stock-history-repository.js [REPOSITORY]
+        │           addStockHistoryEntry() + queries against stockHistory.
+        │
+        ├── components/ [NEW]          Reusable, presentation-only UI —
+        │   │                          no AWS calls in any of these
+        │   ├── sidebar.js [COMPONENT]        Nav rendering + active-link state
+        │   ├── topbar.js [COMPONENT]         Page title/breadcrumb + user menu
+        │   ├── stat-card.js [COMPONENT]      Dashboard metric cards
+        │   ├── data-table.js [COMPONENT]     Sortable/paginated/selectable table
+        │   ├── filter-bar.js [COMPONENT]     Debounced search + dropdown filters
+        │   ├── form-modal.js [COMPONENT]     Add/edit modal shell + unsaved-
+        │   │                                  changes guard
+        │   ├── image-upload.js [COMPONENT]   Live preview + progress bar
+        │   ├── modal.js [COMPONENT]          Confirm/cancel dialog
+        │   ├── toast.js [COMPONENT]          Success/error notifications
+        │   └── state-message.js [COMPONENT]  Loading skeleton / empty / error
+        │
+        ├── utils/ [NEW]                Small, dependency-free helpers
+        │   ├── format.js              formatCurrency / formatRelativeTime / formatDate
+        │   ├── validation.js          required / numeric / validateForm
+        │   ├── sku.js                 generateSku()
+        │   ├── debounce.js            debounce()
+        │   └── csv-export.js          buildCsv() / downloadCsv()
+        │
+        └── features/ [NEW]            One folder per page. Each exports
+            │                          { render(container), destroy() } —
+            │                          the shape router.js expects.
+            ├── dashboard/
+            │   └── dashboard.js       Stats, Chart.js graphs, live activity
+            │                           + latest-products feed
+            ├── products/
+            │   ├── products.js        List: DataTable + FilterBar + bulk actions
+            │   └── product-form.js    Add/edit modal, image upload, validation,
+            │                           stock-history + activity logging
+            ├── categories/
+            │   ├── categories.js      List: DataTable + FilterBar
+            │   └── category-form.js   Add/edit modal, icon upload
+            ├── brands/
+            │   ├── brands.js          List: DataTable + FilterBar
+            │   └── brand-form.js      Add/edit modal, logo upload
+            └── settings/
+                └── settings.js        Single-document editor, unsaved-
+                                         changes beforeunload warning
+
+================================================================================
+FILE COUNT SUMMARY
+================================================================================
+Customer site JS   : 11 files (js/*.js, incl. ui.js)  + 4 repositories = 15
+Admin dashboard JS : 4 root files + 3 services + 6 repositories +
+                      10 components + 5 utils + 9 feature files = 35
+HTML               : 9 (7 customer + 2 admin)
+CSS                : 6 (4 unmodified + 2 new/modified)
+--------------------------------------------------------------------------
+TOTAL JS MODULES   : 50  (verified by static analysis — see
+                          FILE_DEPENDENCIES.txt)
+================================================================================

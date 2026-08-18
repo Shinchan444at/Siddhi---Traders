@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Siddhi Traders</title>
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <!-- Admin Theme -->
+    <link rel="stylesheet" href="css/admin-theme.css">
+</head>
+<body class="admin-body">
+
+    <!-- Shown until Firebase confirms the admin's auth state, then hidden by app.js -->
+    <div class="admin-loading-overlay" id="admin-loading-overlay">
+        <div class="spinner-border" role="status" style="color: var(--admin-primary);">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <!-- Mobile sidebar backdrop -->
+    <div class="admin-sidebar-backdrop" id="admin-sidebar-backdrop"></div>
+
+    <div class="admin-shell">
+        <!-- Sidebar markup is injected by components/sidebar.js via app.js -->
+        <aside class="admin-sidebar" id="admin-sidebar">
+            <div id="admin-sidebar-mount"></div>
+        </aside>
+
+        <div class="admin-main">
+            <!-- Topbar markup is injected by components/topbar.js via app.js -->
+            <header class="admin-topbar" id="admin-topbar-mount"></header>
+
+            <!-- Every feature module (dashboard/products/categories/brands/settings)
+                 renders here — this is the ONLY content mount point in the SPA. -->
+            <main class="admin-content" id="app-view"></main>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle (Toast/Modal components used by shared UI components) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Chart.js (used by the dashboard feature module) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+    <!-- SPA bootstrap (Firebase, ES module) -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
